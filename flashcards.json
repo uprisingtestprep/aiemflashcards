@@ -1,0 +1,3502 @@
+[
+ {
+  "chapter": 1,
+  "front": "How does a learned model differ from a clinical decision rule?",
+  "back": "A rule uses hand-written cutoffs that can be read and argued with. A learned model finds its pattern from past data, so its failures depend on the training data.",
+  "domain": "foundations",
+  "id": 1
+ },
+ {
+  "chapter": 1,
+  "front": "What are features and labels in supervised learning?",
+  "back": "Features are the inputs the model sees, such as age and vital signs. The label is the outcome stand-in the model learns to predict.",
+  "domain": "foundations",
+  "id": 2
+ },
+ {
+  "chapter": 1,
+  "front": "Why is an antibiotic-order label risky for a sepsis model?",
+  "back": "The model mainly learns the team's existing suspicion, so it may add little beyond what clinicians already recognize.",
+  "domain": "foundations",
+  "id": 3
+ },
+ {
+  "chapter": 1,
+  "front": "What are the training, validation and test sets for?",
+  "back": "Training teaches the model, validation compares versions and tunes settings, and the test set is used once at the end for an honest estimate.",
+  "domain": "foundations",
+  "id": 4
+ },
+ {
+  "chapter": 1,
+  "front": "Why can a random split of visits inflate performance?",
+  "back": "The same patient can appear in both training and test sets, so the model may be graded on a person it has effectively memorized.",
+  "domain": "foundations",
+  "id": 5
+ },
+ {
+  "chapter": 1,
+  "front": "What is overfitting?",
+  "back": "The model fits noise in its training data, so it scores well on training patients and poorly on new ones.",
+  "domain": "foundations",
+  "id": 6
+ },
+ {
+  "chapter": 1,
+  "front": "Why is accuracy a poor summary for rare events?",
+  "back": "A tool that always says no event is very accurate when events are rare yet detects nothing. Sensitivity and positive predictive value are more informative.",
+  "domain": "foundations",
+  "id": 7
+ },
+ {
+  "chapter": 1,
+  "front": "What does lowering an alert threshold do?",
+  "back": "It raises sensitivity but flags more patients without the outcome, which lowers specificity and usually positive predictive value.",
+  "domain": "foundations",
+  "id": 8
+ },
+ {
+  "chapter": 1,
+  "front": "Chapter 1 example: what happens moving the threshold from 0.5 to 0.2?",
+  "back": "Sensitivity rises from 60 to 85 percent, specificity falls from 96 to 85 percent, and positive predictive value falls from 62.5 to about 38.6 percent.",
+  "domain": "foundations",
+  "id": 9
+ },
+ {
+  "chapter": 1,
+  "front": "What is calibration in one sentence?",
+  "back": "A well-calibrated model that says 0.30 is right about three times in ten among patients who receive that score.",
+  "domain": "foundations",
+  "id": 10
+ },
+ {
+  "chapter": 1,
+  "front": "What makes deep learning suited to images and waveforms?",
+  "back": "It learns its own features from raw pixels or samples, so no person has to hand-build them.",
+  "domain": "foundations",
+  "id": 11
+ },
+ {
+  "chapter": 1,
+  "front": "What is a spurious correlation in an image model?",
+  "back": "The model learns a shortcut such as the portable machine, a hospital marker or a chest tube, and fails when that shortcut changes.",
+  "domain": "foundations",
+  "id": 12
+ },
+ {
+  "chapter": 1,
+  "front": "Why do saliency maps need caution?",
+  "back": "They show where the model looked, not why, and a model can look at the right place for the wrong reason.",
+  "domain": "foundations",
+  "id": 13
+ },
+ {
+  "chapter": 1,
+  "front": "What is a hallucination in a large language model?",
+  "back": "A confident, fluent statement that is false, because the model optimizes plausible text and not truth.",
+  "domain": "foundations",
+  "id": 14
+ },
+ {
+  "chapter": 1,
+  "front": "Why must clinicians avoid pasting patient data into public chat tools?",
+  "back": "It can breach HIPAA and hospital policy because the text leaves the organization's control. Use only approved tools.",
+  "domain": "foundations",
+  "id": 15
+ },
+ {
+  "chapter": 1,
+  "front": "Which clinician always stays accountable for decisions that follow an AI output?",
+  "back": "The treating clinician. AI is decision support and does not replace the clinician.",
+  "domain": "foundations",
+  "id": 16
+ },
+ {
+  "chapter": 1,
+  "front": "Why does every AI deployment need a manual fallback?",
+  "back": "A department that cannot function without the tool has created a new single point of failure, so staff should practice working without it.",
+  "domain": "foundations",
+  "id": 17
+ },
+ {
+  "chapter": 2,
+  "front": "Name the main sources of ED data for AI tools.",
+  "back": "Registration, triage, nursing flowsheets, notes, orders, results, medication records, disposition, monitors, imaging, ECG carts, prehospital and billing data.",
+  "domain": "foundations",
+  "id": 18
+ },
+ {
+  "chapter": 2,
+  "front": "Why do ED records reflect habits of documentation?",
+  "back": "Notes and codes are made for handoff, liability and billing, not for machine learning, so models learn documentation habits as well as biology.",
+  "domain": "foundations",
+  "id": 19
+ },
+ {
+  "chapter": 2,
+  "front": "Why should clinicians ask for inclusion and exclusion rules of the training set?",
+  "back": "They define who the model never saw, such as children or patients who left without being seen, and so who it may serve poorly.",
+  "domain": "foundations",
+  "id": 20
+ },
+ {
+  "chapter": 2,
+  "front": "What are common ED vital sign data problems?",
+  "back": "Estimated or round numbers, a slipped probe, wrong fields, skipped temperatures and late repeat entries that are treated as measurements.",
+  "domain": "foundations",
+  "id": 21
+ },
+ {
+  "chapter": 2,
+  "front": "What is copy-forward text?",
+  "back": "Earlier note text pasted into a new note, so old negatives such as denies chest pain can be mistaken for current findings.",
+  "domain": "foundations",
+  "id": 22
+ },
+ {
+  "chapter": 2,
+  "front": "What does missing not at random mean in the ED?",
+  "back": "The gap depends on the missing value or a hidden reason, such as no lactate drawn on a patient who looks well.",
+  "domain": "foundations",
+  "id": 23
+ },
+ {
+  "chapter": 2,
+  "front": "Why is imputing a missing vital sign with the average dangerous?",
+  "back": "A patient with no recorded temperature looks like a patient with a typical one, which can hide illness.",
+  "domain": "foundations",
+  "id": 24
+ },
+ {
+  "chapter": 2,
+  "front": "What does an input-completeness flag tell you?",
+  "back": "How many of the model's inputs were real, which helps you treat a score built on sparse data as a guess.",
+  "domain": "foundations",
+  "id": 25
+ },
+ {
+  "chapter": 2,
+  "front": "Define data leakage.",
+  "back": "Information from the future, or not available at prediction time, slips into the features, giving excellent retrospective numbers and no bedside benefit.",
+  "domain": "foundations",
+  "id": 26
+ },
+ {
+  "chapter": 2,
+  "front": "Why does a blood culture order leak into a sepsis model?",
+  "back": "Clinicians order cultures when they already suspect infection, so the model reads the clinician's thought and says nothing earlier.",
+  "domain": "foundations",
+  "id": 27
+ },
+ {
+  "chapter": 2,
+  "front": "What is a prediction time?",
+  "back": "The moment the tool would run in real life. Only data stamped before it belong in the features.",
+  "domain": "foundations",
+  "id": 28
+ },
+ {
+  "chapter": 2,
+  "front": "Why are ED timestamps unreliable for leakage control?",
+  "back": "Charting often follows events, so a value stamped at 15:40 may have been measured at 14:20.",
+  "domain": "foundations",
+  "id": 29
+ },
+ {
+  "chapter": 2,
+  "front": "What is verification bias?",
+  "back": "Only tested patients get a label, so untested patients default to negative and the model learns from a selected group.",
+  "domain": "foundations",
+  "id": 30
+ },
+ {
+  "chapter": 2,
+  "front": "Why can negation defeat keyword-based note readers?",
+  "back": "No chest pain contains the same words as chest pain, so simple keyword rules misread it.",
+  "domain": "foundations",
+  "id": 31
+ },
+ {
+  "chapter": 2,
+  "front": "Define covariate shift.",
+  "back": "The input distribution changes, for example when a new pulse oximeter reads slightly differently, while the patients are unchanged.",
+  "domain": "foundations",
+  "id": 32
+ },
+ {
+  "chapter": 2,
+  "front": "Name three kinds of dataset shift.",
+  "back": "Covariate shift (inputs change), label shift (outcome rate changes) and concept drift (the input to outcome relation changes).",
+  "domain": "foundations",
+  "id": 33
+ },
+ {
+  "chapter": 2,
+  "front": "What is MIMIC-IV-ED?",
+  "back": "A public research dataset of ED visits from Beth Israel Deaconess Medical Center, shared through PhysioNet after data-use training.",
+  "domain": "foundations",
+  "id": 34
+ },
+ {
+  "chapter": 3,
+  "front": "Define sensitivity.",
+  "back": "The share of patients with the condition whom the test flags: true positives divided by true positives plus false negatives.",
+  "domain": "evaluation_safety",
+  "id": 35
+ },
+ {
+  "chapter": 3,
+  "front": "Define specificity.",
+  "back": "The share of patients without the condition whom the test clears: true negatives divided by true negatives plus false positives.",
+  "domain": "evaluation_safety",
+  "id": 36
+ },
+ {
+  "chapter": 3,
+  "front": "What do PPV and NPV tell you that sensitivity does not?",
+  "back": "The chance that a positive or negative result is true in this patient group, and both change with prevalence.",
+  "domain": "evaluation_safety",
+  "id": 37
+ },
+ {
+  "chapter": 3,
+  "front": "What is the positive likelihood ratio?",
+  "back": "Sensitivity divided by one minus specificity. At sensitivity 90 percent and specificity 85 percent it is 6.",
+  "domain": "evaluation_safety",
+  "id": 38
+ },
+ {
+  "chapter": 3,
+  "front": "PPV at 5 percent prevalence, sensitivity 90 and specificity 85 percent?",
+  "back": "24 percent: 90 true positives out of 375 positive results in 2,000 patients.",
+  "domain": "evaluation_safety",
+  "id": 39
+ },
+ {
+  "chapter": 3,
+  "front": "PPV and NPV at 30 percent prevalence, same sensitivity and specificity?",
+  "back": "PPV is 72 percent (540 of 750) and NPV is 95.2 percent (1,190 of 1,250).",
+  "domain": "evaluation_safety",
+  "id": 40
+ },
+ {
+  "chapter": 3,
+  "front": "Why can an enriched test set mislead?",
+  "back": "A sample with many cases gives a PPV far better than any real department with lower prevalence can reproduce.",
+  "domain": "evaluation_safety",
+  "id": 41
+ },
+ {
+  "chapter": 3,
+  "front": "What does an AUROC of 0.80 mean?",
+  "back": "A randomly chosen patient with the outcome scores higher than one without it in about 80 percent of pairs.",
+  "domain": "evaluation_safety",
+  "id": 42
+ },
+ {
+  "chapter": 3,
+  "front": "Name two limits of AUROC.",
+  "back": "It ignores prevalence and calibration, and it averages over thresholds nobody would use while hiding subgroup differences.",
+  "domain": "evaluation_safety",
+  "id": 43
+ },
+ {
+  "chapter": 3,
+  "front": "When is a precision-recall curve more informative than AUROC?",
+  "back": "For rare outcomes, since it plots PPV against sensitivity and shows the alert burden.",
+  "domain": "evaluation_safety",
+  "id": 44
+ },
+ {
+  "chapter": 3,
+  "front": "Discrimination versus calibration?",
+  "back": "Discrimination is how well the model ranks patients. Calibration is whether a predicted 0.30 means about 30 percent in reality.",
+  "domain": "evaluation_safety",
+  "id": 45
+ },
+ {
+  "chapter": 3,
+  "front": "How can a hospital cheaply fix poor calibration?",
+  "back": "Recalibrate the intercept or fit a mapping from score to locally observed rate using a few hundred local patients with known outcomes.",
+  "domain": "evaluation_safety",
+  "id": 46
+ },
+ {
+  "chapter": 3,
+  "front": "What is external validation?",
+  "back": "Testing on data from a different place or time, collected independently of development, instead of held-out data from the same source.",
+  "domain": "evaluation_safety",
+  "id": 47
+ },
+ {
+  "chapter": 3,
+  "front": "What did Wong and colleagues find about a proprietary sepsis model?",
+  "back": "External validation in JAMA Internal Medicine in 2021 found poor discrimination and many missed cases, far below the developer's reported performance.",
+  "domain": "evaluation_safety",
+  "id": 48
+ },
+ {
+  "chapter": 3,
+  "front": "Why is accuracy not the same as clinical benefit?",
+  "back": "A tool can detect a finding accurately yet not improve outcomes if clinicians would find it anyway or the alert comes too late.",
+  "domain": "evaluation_safety",
+  "id": 49
+ },
+ {
+  "chapter": 3,
+  "front": "What is silent validation?",
+  "back": "The tool runs on live patients and its output is recorded but hidden, so care is unaffected and local performance is measured.",
+  "domain": "evaluation_safety",
+  "id": 50
+ },
+ {
+  "chapter": 3,
+  "front": "What does decision curve analysis ask?",
+  "back": "Whether acting on the model gives more net benefit than treating everyone or no one at the thresholds that matter.",
+  "domain": "evaluation_safety",
+  "id": 51
+ },
+ {
+  "chapter": 4,
+  "front": "What did Obermeyer and colleagues show in Science in 2019?",
+  "back": "A widely used care-management algorithm trained on cost under-identified sicker Black patients, because less money was spent on them at equal illness.",
+  "domain": "evaluation_safety",
+  "id": 52
+ },
+ {
+  "chapter": 4,
+  "front": "Was race an input in the Obermeyer algorithm?",
+  "back": "No. The harm came from the label, cost as a proxy for need, so removing race would not have fixed it.",
+  "domain": "evaluation_safety",
+  "id": 53
+ },
+ {
+  "chapter": 4,
+  "front": "How was the cost proxy problem reduced?",
+  "back": "By predicting a label closer to health need, such as active chronic conditions or avoidable care.",
+  "domain": "evaluation_safety",
+  "id": 54
+ },
+ {
+  "chapter": 4,
+  "front": "Name the stages where bias can enter an AI tool.",
+  "back": "Data, labels, features, measurement, deployment and human interaction.",
+  "domain": "evaluation_safety",
+  "id": 55
+ },
+ {
+  "chapter": 4,
+  "front": "What is fairness through unawareness?",
+  "back": "The belief that leaving race out of the inputs makes a model fair. Proxies and labels can still carry the same information.",
+  "domain": "evaluation_safety",
+  "id": 56
+ },
+ {
+  "chapter": 4,
+  "front": "Why can several fairness definitions not all be met together?",
+  "back": "When underlying rates differ between groups the definitions conflict mathematically, so choosing among them is a value judgment.",
+  "domain": "evaluation_safety",
+  "id": 57
+ },
+ {
+  "chapter": 4,
+  "front": "What subgroup results should a vendor give?",
+  "back": "Sensitivity, specificity, PPV and calibration by age, sex, race, language, insurance and site, with sample sizes and confidence intervals.",
+  "domain": "evaluation_safety",
+  "id": 58
+ },
+ {
+  "chapter": 4,
+  "front": "Why does a small subgroup result need its sample size?",
+  "back": "A subgroup tested on about 20 patients has a wide interval, so a similar result gives little reassurance.",
+  "domain": "evaluation_safety",
+  "id": 59
+ },
+ {
+  "chapter": 4,
+  "front": "What should be done with an alert-rate gap between groups?",
+  "back": "Investigate whether it reflects true need or artifact, since a difference alone is not proof of bias.",
+  "domain": "evaluation_safety",
+  "id": 60
+ },
+ {
+  "chapter": 4,
+  "front": "Why do interpreter-mediated visits risk less accurate AI output?",
+  "back": "Their notes are shorter, records may be fragmented and text or speech tools may be less accurate, so a low score may reflect little data.",
+  "domain": "evaluation_safety",
+  "id": 61
+ },
+ {
+  "chapter": 4,
+  "front": "What did Sjoding and colleagues report on occult hypoxemia?",
+  "back": "In NEJM in 2020, occult hypoxemia occurred in about 11.7 percent of Black patients against about 3.6 percent of White patients.",
+  "domain": "evaluation_safety",
+  "id": 62
+ },
+ {
+  "chapter": 4,
+  "front": "Define occult hypoxemia in that study.",
+  "back": "An arterial saturation below 88 percent while the pulse oximeter read 92 to 96 percent.",
+  "domain": "evaluation_safety",
+  "id": 63
+ },
+ {
+  "chapter": 4,
+  "front": "Why does oximeter error become an AI problem?",
+  "back": "Early warning, sepsis and triage tools use saturation as an input, so a falsely high reading makes every score under-alert for that group.",
+  "domain": "evaluation_safety",
+  "id": 64
+ },
+ {
+  "chapter": 4,
+  "front": "What should a clinician do when the picture and the oximeter disagree?",
+  "back": "Believe the clinical picture and obtain an arterial blood gas when a decision depends on the true saturation.",
+  "domain": "evaluation_safety",
+  "id": 65
+ },
+ {
+  "chapter": 4,
+  "front": "What is automation bias?",
+  "back": "Favoring an automated suggestion and not looking for contrary evidence, through errors of commission or omission.",
+  "domain": "evaluation_safety",
+  "id": 66
+ },
+ {
+  "chapter": 4,
+  "front": "What is deskilling and how is it limited?",
+  "back": "Erosion of clinician ability when a tool does the work. Form your own read first, audit disagreements and run drills without the tool.",
+  "domain": "evaluation_safety",
+  "id": 67
+ },
+ {
+  "chapter": 4,
+  "front": "What was the Fitzpatrick scale designed to do?",
+  "back": "Classify how skin burns and tans under ultraviolet light to dose phototherapy, not to measure pigmentation for optical devices.",
+  "domain": "evaluation_safety",
+  "id": 68
+ },
+ {
+  "chapter": 5,
+  "front": "List the four ESI decision points.",
+  "back": "Need for an immediate life-saving intervention, high-risk situation or distress, number of expected resources, and danger zone vital signs.",
+  "domain": "triage_flow",
+  "id": 69
+ },
+ {
+  "chapter": 5,
+  "front": "What defines ESI level 1?",
+  "back": "A patient who needs an immediate life-saving intervention such as intubation, resuscitation or emergency medication for hypotension.",
+  "domain": "triage_flow",
+  "id": 70
+ },
+ {
+  "chapter": 5,
+  "front": "What defines ESI level 2?",
+  "back": "A high-risk situation, a confused, lethargic or disoriented patient, or severe pain or distress.",
+  "domain": "triage_flow",
+  "id": 71
+ },
+ {
+  "chapter": 5,
+  "front": "How do resources map to ESI levels 3, 4 and 5?",
+  "back": "Two or more resources is level 3, one resource is level 4 and none is level 5.",
+  "domain": "triage_flow",
+  "id": 72
+ },
+ {
+  "chapter": 5,
+  "front": "Name some things that are not ESI resources.",
+  "back": "History and physical, point-of-care tests, a saline lock, oral medications, simple wound care and splints or crutches.",
+  "domain": "triage_flow",
+  "id": 73
+ },
+ {
+  "chapter": 5,
+  "front": "What are the adult ESI danger zone vital signs?",
+  "back": "Heart rate above 100, respiratory rate above 20 and oxygen saturation below 92 percent, prompting consideration of level 2.",
+  "domain": "triage_flow",
+  "id": 74
+ },
+ {
+  "chapter": 5,
+  "front": "Define undertriage and overtriage.",
+  "back": "Undertriage assigns lower acuity than needed and delays care for a sicker patient. Overtriage assigns higher than needed and wastes resources.",
+  "domain": "triage_flow",
+  "id": 75
+ },
+ {
+  "chapter": 5,
+  "front": "Why do triage systems accept some overtriage?",
+  "back": "Undertriage can kill while overtriage mostly wastes time and beds, so systems keep undertriage low.",
+  "domain": "triage_flow",
+  "id": 76
+ },
+ {
+  "chapter": 5,
+  "front": "Who developed ESI?",
+  "back": "Emergency physicians Richard Wuerz and David Eitel in the late 1990s. It is now maintained by the Emergency Nurses Association.",
+  "domain": "triage_flow",
+  "id": 77
+ },
+ {
+  "chapter": 5,
+  "front": "Weakness of training a model to predict the nurse's ESI level?",
+  "back": "It copies nurse behavior, including undertriage patterns and variation, so agreement looks excellent without proving safety.",
+  "domain": "triage_flow",
+  "id": 78
+ },
+ {
+  "chapter": 5,
+  "front": "What is the weakness of admission as a triage label?",
+  "back": "Admission depends on bed availability and clinician habits as well as illness, so a model may learn capacity management.",
+  "domain": "triage_flow",
+  "id": 79
+ },
+ {
+  "chapter": 5,
+  "front": "What does retrospective evidence show for ML triage models?",
+  "back": "They often predict hospitalization and critical care better than ESI alone, but prospective evidence of better outcomes is limited.",
+  "domain": "triage_flow",
+  "id": 80
+ },
+ {
+  "chapter": 5,
+  "front": "Which vital sign is often estimated or missing yet strongly predicts deterioration?",
+  "back": "Respiratory rate. A recorded value that was never counted makes a triage suggestion a guess.",
+  "domain": "triage_flow",
+  "id": 81
+ },
+ {
+  "chapter": 5,
+  "front": "Why is the shock index less reliable in some patients?",
+  "back": "In older adults and patients on rate-controlling drugs the heart rate response is blunted. A value above about 0.9 to 1.0 is often concerning.",
+  "domain": "triage_flow",
+  "id": 82
+ },
+ {
+  "chapter": 5,
+  "front": "What triage authority should the nurse keep?",
+  "back": "Final authority over the acuity level, with one-step override that is logged and reviewed.",
+  "domain": "triage_flow",
+  "id": 83
+ },
+ {
+  "chapter": 5,
+  "front": "Why must pediatric triage use age-based vital signs?",
+  "back": "A heart rate of 150 is normal in a crying infant and alarming in a school-age child, so adult cutoffs mislead.",
+  "domain": "triage_flow",
+  "id": 84
+ },
+ {
+  "chapter": 5,
+  "front": "How is fever in an infant under 28 days treated?",
+  "back": "A temperature of 38.0 C or higher is treated as possible serious bacterial infection and gets a full evaluation however well the infant looks.",
+  "domain": "triage_flow",
+  "id": 85
+ },
+ {
+  "chapter": 6,
+  "front": "What are the three parts of the input, throughput and output model?",
+  "back": "Input covers arrivals, throughput covers evaluation and the admit or discharge decision, and output covers inpatient beds, transport and cleaning after the decision.",
+  "domain": "triage_flow",
+  "id": 86
+ },
+ {
+  "chapter": 6,
+  "front": "What is boarding?",
+  "back": "Admitted patients who stay in the emergency department because no inpatient bed is ready, occupying stretchers and nursing time.",
+  "domain": "triage_flow",
+  "id": 87
+ },
+ {
+  "chapter": 6,
+  "front": "Which part of crowding drives most modern ED crowding?",
+  "back": "Output, meaning boarding of admitted patients, more than arrivals.",
+  "domain": "triage_flow",
+  "id": 88
+ },
+ {
+  "chapter": 6,
+  "front": "Why can average forecast error mislead for arrival models?",
+  "back": "It is dominated by ordinary days, so a model can miss badly on storms, holidays and events when planning matters most.",
+  "domain": "triage_flow",
+  "id": 89
+ },
+ {
+  "chapter": 6,
+  "front": "Why does a forecast that triggers action look wrong afterward?",
+  "back": "The response, such as extra staff, may absorb the predicted surge, so judge it by decisions improved.",
+  "domain": "triage_flow",
+  "id": 90
+ },
+ {
+  "chapter": 6,
+  "front": "Why is length-of-stay prediction harder than admission prediction?",
+  "back": "Stay depends on queues, test turnaround and bed supply, which are system features that change over time.",
+  "domain": "triage_flow",
+  "id": 91
+ },
+ {
+  "chapter": 6,
+  "front": "Sensitivity 90, specificity 80, prevalence 20 percent: what is PPV?",
+  "back": "About 53 percent: 18 true positives among 34 flagged patients.",
+  "domain": "triage_flow",
+  "id": 92
+ },
+ {
+  "chapter": 6,
+  "front": "Which threshold suits an early heads-up to the bed manager?",
+  "back": "A high-sensitivity threshold, because false positives cost little and can be cancelled.",
+  "domain": "triage_flow",
+  "id": 93
+ },
+ {
+  "chapter": 6,
+  "front": "Which threshold suits automatic bed assignment?",
+  "back": "A high-specificity threshold with clinician confirmation, because false positives displace other patients.",
+  "domain": "triage_flow",
+  "id": 94
+ },
+ {
+  "chapter": 6,
+  "front": "What does NEDOCS stand for?",
+  "back": "National Emergency Department Overcrowding Scale, a score combining patient counts, boarders, ventilators and waits.",
+  "domain": "triage_flow",
+  "id": 95
+ },
+ {
+  "chapter": 6,
+  "front": "Why do crowding scores need local calibration?",
+  "back": "Thresholds were set on specific departments, so the same score means different things in different hospitals.",
+  "domain": "triage_flow",
+  "id": 96
+ },
+ {
+  "chapter": 6,
+  "front": "What turns a crowding score into improved flow?",
+  "back": "Pre-agreed actions tied to score bands, each with a named owner.",
+  "domain": "triage_flow",
+  "id": 97
+ },
+ {
+  "chapter": 6,
+  "front": "What is Goodhart's law?",
+  "back": "When a measure becomes a target it stops being a good measure, as when door-to-room time is gamed.",
+  "domain": "triage_flow",
+  "id": 98
+ },
+ {
+  "chapter": 6,
+  "front": "How can door-to-room targets be gamed?",
+  "back": "Patients can be placed in hallway spaces to start the clock without improving care.",
+  "domain": "triage_flow",
+  "id": 99
+ },
+ {
+  "chapter": 6,
+  "front": "What did Obermeyer and colleagues show in Science in 2019?",
+  "back": "A care-management algorithm using cost as a proxy under-identified Black patients at the same level of illness.",
+  "domain": "triage_flow",
+  "id": 100
+ },
+ {
+  "chapter": 6,
+  "front": "What is the equity risk of predicting who will leave unseen?",
+  "back": "Flagged patients could be deprioritized as a wasted effort, which causes the harm the model predicted.",
+  "domain": "triage_flow",
+  "id": 101
+ },
+ {
+  "chapter": 6,
+  "front": "What review should follow a bed assignment tool going live?",
+  "back": "Review placements by patient group, not only average time to bed.",
+  "domain": "triage_flow",
+  "id": 102
+ },
+ {
+  "chapter": 7,
+  "front": "Which seven parameters does NEWS2 score?",
+  "back": "Respiratory rate, oxygen saturation, supplemental oxygen, systolic pressure, pulse, consciousness or new confusion, and temperature.",
+  "domain": "prediction",
+  "id": 103
+ },
+ {
+  "chapter": 7,
+  "front": "What are the NEWS2 aggregate bands?",
+  "back": "0 to 4 low, 5 or 6 medium, and 7 or more high.",
+  "domain": "prediction",
+  "id": 104
+ },
+ {
+  "chapter": 7,
+  "front": "What does a single NEWS2 parameter scoring 3 trigger?",
+  "back": "A red score that prompts urgent clinical review even when the total is low.",
+  "domain": "prediction",
+  "id": 105
+ },
+ {
+  "chapter": 7,
+  "front": "How is the shock index calculated and what is normal?",
+  "back": "Heart rate divided by systolic pressure, normally about 0.5 to 0.7.",
+  "domain": "prediction",
+  "id": 106
+ },
+ {
+  "chapter": 7,
+  "front": "Why can the shock index mislead?",
+  "back": "Beta blockers, calcium channel blockers and pacemakers blunt heart rate, and older adults may have high baseline pressure.",
+  "domain": "prediction",
+  "id": 107
+ },
+ {
+  "chapter": 7,
+  "front": "When is NEWS2 oxygen saturation scale 2 used?",
+  "back": "For confirmed hypercapnic respiratory failure with a target saturation of 88 to 92 percent.",
+  "domain": "prediction",
+  "id": 108
+ },
+ {
+  "chapter": 7,
+  "front": "Who described the Modified Early Warning Score and when?",
+  "back": "Subbe and colleagues, in 2001.",
+  "domain": "prediction",
+  "id": 109
+ },
+ {
+  "chapter": 7,
+  "front": "Why can a deterioration model stay silent for rescued patients?",
+  "back": "Early treatment prevents transfer, so labels record good outcomes for patients who were actually high risk.",
+  "domain": "prediction",
+  "id": 110
+ },
+ {
+  "chapter": 7,
+  "front": "Why does the benchmark for a machine learning index matter?",
+  "back": "It must beat simple scores like NEWS2 on local data, or it adds cost and alerts without safety.",
+  "domain": "prediction",
+  "id": 111
+ },
+ {
+  "chapter": 7,
+  "front": "Why does respiratory rate data often mislead models?",
+  "back": "It is often estimated, rounded or copied forward, so charted values reflect habit more than measurement.",
+  "domain": "prediction",
+  "id": 112
+ },
+ {
+  "chapter": 7,
+  "front": "Why should a system alert on overdue observations?",
+  "back": "Missing measurements may mean a forgotten patient, and models can wrongly learn missingness as low risk.",
+  "domain": "prediction",
+  "id": 113
+ },
+ {
+  "chapter": 7,
+  "front": "What is the number needed to evaluate?",
+  "back": "The number of alerts needed to find one true deterioration, the inverse of positive predictive value.",
+  "domain": "prediction",
+  "id": 114
+ },
+ {
+  "chapter": 7,
+  "front": "What happens when alert volume exceeds responder capacity?",
+  "back": "Alert fatigue: response times lengthen and override rates rise, including for true alerts.",
+  "domain": "prediction",
+  "id": 115
+ },
+ {
+  "chapter": 7,
+  "front": "What is the medium-band NEWS2 response?",
+  "back": "Urgent review by a clinician competent in acute assessment, typically within 30 minutes, with more frequent monitoring.",
+  "domain": "prediction",
+  "id": 116
+ },
+ {
+  "chapter": 7,
+  "front": "What should the clinician do first when an alert fires?",
+  "back": "Go to the bedside, repeat the measurements by hand and look at the patient.",
+  "domain": "prediction",
+  "id": 117
+ },
+ {
+  "chapter": 7,
+  "front": "Why must the escalation pathway be defined before go-live?",
+  "back": "It names who is called, how fast they respond and who can override, so alerts reach someone able to act.",
+  "domain": "prediction",
+  "id": 118
+ },
+ {
+  "chapter": 7,
+  "front": "Which review best tests whether an early warning system works?",
+  "back": "A monthly sample of alerts including true positives, false positives and missed events.",
+  "domain": "prediction",
+  "id": 119
+ },
+ {
+  "chapter": 8,
+  "front": "What are the SIRS criteria?",
+  "back": "Two or more of: temperature above 38 or below 36 C, heart rate above 90, respiratory rate above 20 or PaCO2 below 32, abnormal white cell count.",
+  "domain": "prediction",
+  "id": 120
+ },
+ {
+  "chapter": 8,
+  "front": "How does Sepsis-3 define sepsis?",
+  "back": "Life-threatening organ dysfunction from a dysregulated host response to infection, an acute SOFA rise of 2 or more.",
+  "domain": "prediction",
+  "id": 121
+ },
+ {
+  "chapter": 8,
+  "front": "What defines septic shock under Sepsis-3?",
+  "back": "Vasopressors to keep mean arterial pressure at 65 or more with lactate above 2 despite adequate fluids.",
+  "domain": "prediction",
+  "id": 122
+ },
+ {
+  "chapter": 8,
+  "front": "What are the qSOFA items?",
+  "back": "Respiratory rate 22 or more, altered mentation, and systolic pressure of 100 or less.",
+  "domain": "prediction",
+  "id": 123
+ },
+ {
+  "chapter": 8,
+  "front": "What do the 2021 Surviving Sepsis guidelines say about qSOFA?",
+  "back": "They recommend against using it as a single screening tool compared with SIRS, NEWS or MEWS.",
+  "domain": "prediction",
+  "id": 124
+ },
+ {
+  "chapter": 8,
+  "front": "Why is SOFA hard to use as an ED screen?",
+  "back": "It needs laboratory values and an arterial blood gas.",
+  "domain": "prediction",
+  "id": 125
+ },
+ {
+  "chapter": 8,
+  "front": "What does CMS SEP-1 require within 3 hours?",
+  "back": "A lactate, blood cultures before antibiotics, and broad-spectrum antibiotics.",
+  "domain": "prediction",
+  "id": 126
+ },
+ {
+  "chapter": 8,
+  "front": "What fluid volume does SEP-1 require for hypotension or lactate 4 or more?",
+  "back": "30 milliliters per kilogram of crystalloid.",
+  "domain": "prediction",
+  "id": 127
+ },
+ {
+  "chapter": 8,
+  "front": "What is the stewardship risk of a SEP-1-tuned alert?",
+  "back": "Pressure to give broad antibiotics to patients with a low probability of infection.",
+  "domain": "prediction",
+  "id": 128
+ },
+ {
+  "chapter": 8,
+  "front": "What did Wong and colleagues find about the Epic Sepsis Model?",
+  "back": "On external validation it discriminated poorly, missed many cases and alerted on many patients.",
+  "domain": "prediction",
+  "id": 129
+ },
+ {
+  "chapter": 8,
+  "front": "What was the general lesson of the external validation?",
+  "back": "Vendor-reported performance may not transfer, so validate locally at your threshold and definition.",
+  "domain": "prediction",
+  "id": 130
+ },
+ {
+  "chapter": 8,
+  "front": "Why does a model's training label matter for sepsis?",
+  "back": "Billing codes, clinician orders and criteria-based labels produce different tools with different failure modes.",
+  "domain": "prediction",
+  "id": 131
+ },
+ {
+  "chapter": 8,
+  "front": "What did the TREWS prospective work suggest?",
+  "back": "Prompt clinician confirmation of alerts was associated with earlier antibiotics and lower mortality, though not proven causal.",
+  "domain": "prediction",
+  "id": 132
+ },
+ {
+  "chapter": 8,
+  "front": "What is the correct measure of a sepsis alert's lead time?",
+  "back": "Lead time over clinician recognition, not over the eventual diagnosis or coding date.",
+  "domain": "prediction",
+  "id": 133
+ },
+ {
+  "chapter": 8,
+  "front": "With 2 percent prevalence, sensitivity 70, specificity 90, what is PPV?",
+  "back": "About 12.5 percent: 28 true cases among 224 flagged patients.",
+  "domain": "prediction",
+  "id": 134
+ },
+ {
+  "chapter": 8,
+  "front": "What harms follow unnecessary sepsis antibiotics?",
+  "back": "Allergic reactions, kidney injury, Clostridioides difficile infection and resistance.",
+  "domain": "prediction",
+  "id": 135
+ },
+ {
+  "chapter": 8,
+  "front": "What should you do when a sepsis alert fires but another diagnosis fits?",
+  "back": "Reassess at the bedside, document the alternative explanation and reassess if the picture changes.",
+  "domain": "prediction",
+  "id": 136
+ },
+ {
+  "chapter": 9,
+  "front": "What does a machine read of normal ECG mean?",
+  "back": "The algorithm found none of its programmed patterns, which does not clear a chest pain patient.",
+  "domain": "cardiovascular",
+  "id": 137
+ },
+ {
+  "chapter": 9,
+  "front": "Which rhythm errors are common in computerized ECG reads?",
+  "back": "False atrial fibrillation from artifact or pacing, misread paced rhythms and missed lead reversal.",
+  "domain": "cardiovascular",
+  "id": 138
+ },
+ {
+  "chapter": 9,
+  "front": "Which conditions cause ST elevation without acute occlusion?",
+  "back": "Early repolarization, pericarditis, left ventricular hypertrophy, left bundle branch block and ventricular aneurysm.",
+  "domain": "cardiovascular",
+  "id": 139
+ },
+ {
+  "chapter": 9,
+  "front": "What are the STEMI thresholds in V2 and V3?",
+  "back": "2 mm in men 40 or older, 2.5 mm in men under 40, and 1.5 mm in women.",
+  "domain": "cardiovascular",
+  "id": 140
+ },
+ {
+  "chapter": 9,
+  "front": "What ECG pattern suggests posterior infarction?",
+  "back": "ST depression in V1 to V3, often with tall R waves, confirmed by ST elevation in V7 to V9.",
+  "domain": "cardiovascular",
+  "id": 141
+ },
+ {
+  "chapter": 9,
+  "front": "What are de Winter T waves?",
+  "back": "Upsloping ST depression with tall symmetric precordial T waves, indicating proximal LAD occlusion.",
+  "domain": "cardiovascular",
+  "id": 142
+ },
+ {
+  "chapter": 9,
+  "front": "What is Wellens syndrome?",
+  "back": "Biphasic or deeply inverted T waves in V2 and V3 in a pain-free patient, indicating critical LAD stenosis.",
+  "domain": "cardiovascular",
+  "id": 143
+ },
+ {
+  "chapter": 9,
+  "front": "How are the original Sgarbossa criteria scored?",
+  "back": "Concordant elevation 1 mm or more scores 5, concordant depression in V1 to V3 scores 3, excessive discordant elevation of 5 mm or more scores 2; 3 or more is specific.",
+  "domain": "cardiovascular",
+  "id": 144
+ },
+ {
+  "chapter": 9,
+  "front": "What is an occlusion myocardial infarction?",
+  "back": "An acute occluded artery, including many patients labeled non-STEMI who lack classic ST elevation.",
+  "domain": "cardiovascular",
+  "id": 145
+ },
+ {
+  "chapter": 9,
+  "front": "How should an AI-ECG occlusion flag be used?",
+  "back": "As a prompt to look harder; a negative output never excludes occlusion.",
+  "domain": "cardiovascular",
+  "id": 146
+ },
+ {
+  "chapter": 9,
+  "front": "What are the HEART score components?",
+  "back": "History, ECG, Age, Risk factors and Troponin, each scored 0 to 2.",
+  "domain": "cardiovascular",
+  "id": 147
+ },
+ {
+  "chapter": 9,
+  "front": "What are the HEART score risk groups?",
+  "back": "0 to 3 low, 4 to 6 moderate, and 7 to 10 high.",
+  "domain": "cardiovascular",
+  "id": 148
+ },
+ {
+  "chapter": 9,
+  "front": "How does HEART score age?",
+  "back": "Under 45 scores 0, 45 to 64 scores 1, and 65 or older scores 2.",
+  "domain": "cardiovascular",
+  "id": 149
+ },
+ {
+  "chapter": 9,
+  "front": "Why can an early single high-sensitivity troponin mislead?",
+  "back": "Troponin may not yet have risen, so pathways use a repeat at an assay-specific interval.",
+  "domain": "cardiovascular",
+  "id": 150
+ },
+ {
+  "chapter": 9,
+  "front": "What does troponin measure?",
+  "back": "Myocardial injury, which also occurs in myocarditis, pulmonary embolism, heart failure, sepsis and renal failure.",
+  "domain": "cardiovascular",
+  "id": 151
+ },
+ {
+  "chapter": 9,
+  "front": "What best reduces anchoring on the machine statement?",
+  "back": "Interpret the tracing yourself first, then reconcile differences with the statement.",
+  "domain": "cardiovascular",
+  "id": 152
+ },
+ {
+  "chapter": 9,
+  "front": "Why compare with a prior ECG?",
+  "back": "New bundle branch block, pacing or ST elevation means something different from an old finding.",
+  "domain": "cardiovascular",
+  "id": 153
+ },
+ {
+  "chapter": 10,
+  "front": "What question does an AED answer?",
+  "back": "Whether the rhythm is shockable, meaning ventricular fibrillation or fast pulseless ventricular tachycardia.",
+  "domain": "cardiovascular",
+  "id": 154
+ },
+ {
+  "chapter": 10,
+  "front": "Which rhythms are nonshockable?",
+  "back": "Asystole and pulseless electrical activity.",
+  "domain": "cardiovascular",
+  "id": 155
+ },
+ {
+  "chapter": 10,
+  "front": "What does an AED message of no shock advised mean?",
+  "back": "The rhythm is not shockable; compressions resume at once because the patient is still in arrest.",
+  "domain": "cardiovascular",
+  "id": 156
+ },
+ {
+  "chapter": 10,
+  "front": "Why do devices favor high sensitivity for shockable rhythm?",
+  "back": "A missed shockable rhythm is catastrophic, while an inappropriate shock adds little harm.",
+  "domain": "cardiovascular",
+  "id": 157
+ },
+ {
+  "chapter": 10,
+  "front": "With 200 of 2,000 shockable, sensitivity 95, specificity 99, what is PPV?",
+  "back": "About 91 percent: 190 true advisories among 208.",
+  "domain": "cardiovascular",
+  "id": 158
+ },
+ {
+  "chapter": 10,
+  "front": "What conditions degrade AED analysis?",
+  "back": "Motion artifact, fine ventricular fibrillation, pacemaker spikes, poor pad contact and damaged cables.",
+  "domain": "cardiovascular",
+  "id": 159
+ },
+ {
+  "chapter": 10,
+  "front": "What are the adult compression depth and rate targets?",
+  "back": "5 to 6 centimeters deep at 100 to 120 per minute with full recoil.",
+  "domain": "cardiovascular",
+  "id": 160
+ },
+ {
+  "chapter": 10,
+  "front": "What compression fraction is targeted?",
+  "back": "60 percent or more of resuscitation time, with higher preferred.",
+  "domain": "cardiovascular",
+  "id": 161
+ },
+ {
+  "chapter": 10,
+  "front": "Why can a feedback device misread depth?",
+  "back": "On a soft surface the mattress compresses, so a firm surface or backboard improves accuracy.",
+  "domain": "cardiovascular",
+  "id": 162
+ },
+ {
+  "chapter": 10,
+  "front": "What does persistently low end-tidal CO2 in arrest suggest?",
+  "back": "Below about 10 mmHg suggests compressions produce little flow; a sudden rise suggests return of circulation.",
+  "domain": "cardiovascular",
+  "id": 163
+ },
+ {
+  "chapter": 10,
+  "front": "Why analyze the rhythm during compressions?",
+  "back": "To shorten pre-shock and peri-shock pauses, which lower coronary perfusion and shock success.",
+  "domain": "cardiovascular",
+  "id": 164
+ },
+ {
+  "chapter": 10,
+  "front": "Why do arrest prediction models produce many false alerts?",
+  "back": "Arrest is rare per patient-day, so even excellent discrimination gives low positive predictive value.",
+  "domain": "cardiovascular",
+  "id": 165
+ },
+ {
+  "chapter": 10,
+  "front": "What is the best response to a high arrest-risk alert?",
+  "back": "A bedside review of trajectory and reversible causes plus a goals-of-care and code status check.",
+  "domain": "cardiovascular",
+  "id": 166
+ },
+ {
+  "chapter": 10,
+  "front": "Why did the Copenhagen dispatcher tool trial matter?",
+  "back": "It recognized arrests in retrospective data but did not clearly improve dispatcher recognition when randomized.",
+  "domain": "cardiovascular",
+  "id": 167
+ },
+ {
+  "chapter": 10,
+  "front": "Why start compressions on possible arrest from a dispatch call?",
+  "back": "Unneeded compressions cause little harm, while a missed arrest is fatal.",
+  "domain": "cardiovascular",
+  "id": 168
+ },
+ {
+  "chapter": 10,
+  "front": "What does the BLS termination of resuscitation rule require?",
+  "back": "Arrest not witnessed by EMS, no shock delivered and no return of circulation before transport.",
+  "domain": "cardiovascular",
+  "id": 169
+ },
+ {
+  "chapter": 10,
+  "front": "When should post-arrest neurologic prognostication occur?",
+  "back": "Multimodal assessment at least 72 hours after return to normothermia, with confounders excluded.",
+  "domain": "cardiovascular",
+  "id": 170
+ },
+ {
+  "chapter": 11,
+  "front": "What are the three main jobs of chest imaging AI?",
+  "back": "Finding detection, line and tube verification, and worklist triage. Each cleared product is limited to a stated use on a stated image type.",
+  "domain": "imaging",
+  "id": 171
+ },
+ {
+  "chapter": 11,
+  "front": "What does a triage tool actually do?",
+  "back": "It changes the order in which humans read studies. It does not give a diagnosis the treating team can act on alone.",
+  "domain": "imaging",
+  "id": 172
+ },
+ {
+  "chapter": 11,
+  "front": "Why does a chest AI tool's training label matter?",
+  "back": "A label taken from a radiologist report teaches the tool to copy reports, while a CT-confirmed label is closer to the truth.",
+  "domain": "imaging",
+  "id": 173
+ },
+ {
+  "chapter": 11,
+  "front": "Why can a supine portable film fool a pneumothorax tool?",
+  "back": "Air collects anteriorly and medially, so the signs change to a deep sulcus and basal or heart-border lucency. Tools trained on upright films may miss them.",
+  "domain": "imaging",
+  "id": 174
+ },
+ {
+  "chapter": 11,
+  "front": "How is tension pneumothorax diagnosed?",
+  "back": "Clinically. Severe distress, hypotension, distended neck veins, and absent breath sounds on one side need decompression before any film or algorithm result.",
+  "domain": "imaging",
+  "id": 175
+ },
+ {
+  "chapter": 11,
+  "front": "What does silence from chest imaging software mean?",
+  "back": "The algorithm did not fire. It has a known miss rate, so the study must never be charted as normal on that basis.",
+  "domain": "imaging",
+  "id": 176
+ },
+ {
+  "chapter": 11,
+  "front": "How much fluid blunts the costophrenic angle on upright film?",
+  "back": "About 200 mL or more. A supine film can hide a large effusion as diffuse haze.",
+  "domain": "imaging",
+  "id": 177
+ },
+ {
+  "chapter": 11,
+  "front": "Why is pneumonia the hardest common finding for chest AI?",
+  "back": "Consolidation is nonspecific and radiologists disagree on subtle infiltrates, so the reference standard is noisy and the model inherits the noise.",
+  "domain": "imaging",
+  "id": 178
+ },
+ {
+  "chapter": 11,
+  "front": "Where does the endotracheal tube tip belong relative to the carina?",
+  "back": "About 3 to 5 cm above it with the neck neutral. The tip moves with neck flexion and extension.",
+  "domain": "imaging",
+  "id": 179
+ },
+ {
+  "chapter": 11,
+  "front": "Which tube error is most dangerous in the ED?",
+  "back": "A nasogastric or feeding tube in the bronchial tree, which can cause pneumothorax or aspiration once feeding starts.",
+  "domain": "imaging",
+  "id": 180
+ },
+ {
+  "chapter": 11,
+  "front": "When are tube-position tools least reliable?",
+  "back": "When the tip sits at the edge of the field of view or the tube coils or curls. The clinician should review the whole path.",
+  "domain": "imaging",
+  "id": 181
+ },
+ {
+  "chapter": 11,
+  "front": "How should you act on a preliminary AI embolism flag?",
+  "back": "Review the images yourself or call the radiologist before starting treatment with bleeding risk, because motion and contrast artifacts cause false flags.",
+  "domain": "imaging",
+  "id": 182
+ },
+ {
+  "chapter": 11,
+  "front": "Which guidance sets follow-up for incidental pulmonary nodules?",
+  "back": "The Fleischner Society recommendations, based on nodule size and patient risk. Follow-up works only if the finding reaches the patient and the primary care clinician.",
+  "domain": "imaging",
+  "id": 183
+ },
+ {
+  "chapter": 11,
+  "front": "What should be measured after deploying a worklist triage tool?",
+  "back": "Time to report for flagged and unflagged studies, plus review of missed findings. Speeding flagged studies can slow the rest.",
+  "domain": "imaging",
+  "id": 184
+ },
+ {
+  "chapter": 11,
+  "front": "How should a critical imaging finding be communicated?",
+  "back": "By voice with the recipient confirming receipt. An automated page does not replace a conversation that closes the loop.",
+  "domain": "imaging",
+  "id": 185
+ },
+ {
+  "chapter": 11,
+  "front": "What should a chart note record when AI is involved?",
+  "back": "The clinician's own read first, then the AI result, whether you agree or disagree, and the reason for the decision.",
+  "domain": "imaging",
+  "id": 186
+ },
+ {
+  "chapter": 11,
+  "front": "What is the risk of near-100 percent agreement with an AI tool?",
+  "back": "It can mean clinicians click through without looking, which is automation bias.",
+  "domain": "imaging",
+  "id": 187
+ },
+ {
+  "chapter": 12,
+  "front": "What are the three kinds of stroke imaging software?",
+  "back": "Hemorrhage detection on noncontrast CT, large vessel occlusion alerts on CT angiography, and automated ASPECTS or perfusion estimates.",
+  "domain": "imaging",
+  "id": 188
+ },
+ {
+  "chapter": 12,
+  "front": "Who must read the noncontrast CT before thrombolysis?",
+  "back": "A human must read it, whatever the software says, because missed hemorrhage is catastrophic and software has a known miss rate.",
+  "domain": "imaging",
+  "id": 189
+ },
+ {
+  "chapter": 12,
+  "front": "What is the usual door-to-needle goal for thrombolysis?",
+  "back": "Within 60 minutes of arrival for most patients, with many centers aiming for 45 minutes or less.",
+  "domain": "imaging",
+  "id": 190
+ },
+ {
+  "chapter": 12,
+  "front": "What door-to-device target do centers use for thrombectomy?",
+  "back": "Roughly 90 minutes from arrival to first device deployment for patients who come directly to a thrombectomy-capable hospital; puncture comes earlier.",
+  "domain": "imaging",
+  "id": 191
+ },
+ {
+  "chapter": 12,
+  "front": "What is ASPECTS?",
+  "back": "A 10-point score for early ischemic change in the middle cerebral artery territory on noncontrast CT. One point is subtracted per affected region.",
+  "domain": "imaging",
+  "id": 192
+ },
+ {
+  "chapter": 12,
+  "front": "Does ASPECTS apply to the posterior circulation?",
+  "back": "No. It was built for the middle cerebral artery territory, and CT is insensitive for early brainstem and cerebellar infarction.",
+  "domain": "imaging",
+  "id": 193
+ },
+ {
+  "chapter": 12,
+  "front": "Which Canadian CT Head Rule findings are high risk?",
+  "back": "GCS below 15 at two hours, suspected open or depressed skull fracture, basal skull fracture signs, two or more vomiting episodes, and age 65 or older.",
+  "domain": "imaging",
+  "id": 194
+ },
+ {
+  "chapter": 12,
+  "front": "Which Canadian CT Head Rule findings are medium risk?",
+  "back": "Amnesia before impact of 30 minutes or more, and a dangerous mechanism such as pedestrian struck, ejection, or fall from over 3 feet or five stairs.",
+  "domain": "imaging",
+  "id": 195
+ },
+ {
+  "chapter": 12,
+  "front": "To whom does the Canadian CT Head Rule apply?",
+  "back": "Adults with minor head injury, GCS 13 to 15, with witnessed loss of consciousness, amnesia, or disorientation.",
+  "domain": "imaging",
+  "id": 196
+ },
+ {
+  "chapter": 12,
+  "front": "When should a fingerstick glucose be checked in suspected stroke?",
+  "back": "At the start of the evaluation and before thrombolysis, without delaying the scan, because hypoglycemia is a rapidly reversible stroke mimic.",
+  "domain": "imaging",
+  "id": 197
+ },
+ {
+  "chapter": 12,
+  "front": "Why can hemorrhage software produce false positives?",
+  "back": "Beam-hardening artifact near the skull base, motion, and calcified structures such as the choroid plexus can look like blood.",
+  "domain": "imaging",
+  "id": 198
+ },
+ {
+  "chapter": 12,
+  "front": "Why does low bleed prevalence cause many false hemorrhage alerts?",
+  "back": "Most head CTs are normal, so even high specificity yields many false alerts per true one. Positive predictive value is a local number.",
+  "domain": "imaging",
+  "id": 199
+ },
+ {
+  "chapter": 12,
+  "front": "What does a large vessel occlusion alert not know?",
+  "back": "Time of last known well, baseline disability, anticoagulant timing, or examination findings, all of which drive eligibility.",
+  "domain": "imaging",
+  "id": 200
+ },
+ {
+  "chapter": 12,
+  "front": "Up to how long after last known well can thrombectomy be considered?",
+  "back": "Up to 24 hours in carefully selected patients when imaging shows salvageable tissue.",
+  "domain": "imaging",
+  "id": 201
+ },
+ {
+  "chapter": 12,
+  "front": "What does perfusion software estimate?",
+  "back": "A core of irreversibly injured tissue and a penumbra at risk, from blood flow, volume, and transit time maps.",
+  "domain": "imaging",
+  "id": 202
+ },
+ {
+  "chapter": 12,
+  "front": "Why might door-to-needle time not improve after installing an alert tool?",
+  "back": "Main delays often lie in arrival, scanner access, and team activation, which software does not change.",
+  "domain": "imaging",
+  "id": 203
+ },
+ {
+  "chapter": 12,
+  "front": "What is a standing safeguard in a stroke AI policy?",
+  "back": "A negative alert does not remove a patient from the pathway when the clinical picture fits stroke.",
+  "domain": "imaging",
+  "id": 204
+ },
+ {
+  "chapter": 13,
+  "front": "What age limits do many fracture detection tools have?",
+  "back": "Many are cleared only for adults. Used on a child, their output should carry little weight.",
+  "domain": "imaging",
+  "id": 205
+ },
+ {
+  "chapter": 13,
+  "front": "Why are children hard for adult-trained fracture tools?",
+  "back": "Growth plates, secondary ossification centers, and buckle injuries can mimic or hide fractures.",
+  "domain": "imaging",
+  "id": 206
+ },
+ {
+  "chapter": 13,
+  "front": "How is a suspected scaphoid fracture managed when films look normal?",
+  "back": "Immobilize and repeat or use advanced imaging in about 7 to 10 days, especially with snuffbox tenderness.",
+  "domain": "imaging",
+  "id": 207
+ },
+ {
+  "chapter": 13,
+  "front": "Next step for an older adult unable to bear weight, normal films?",
+  "back": "MRI, or CT if MRI is unavailable, because an occult femoral neck fracture is still possible.",
+  "domain": "imaging",
+  "id": 208
+ },
+ {
+  "chapter": 13,
+  "front": "What do the Ottawa Ankle Rules decide?",
+  "back": "Who needs ankle or foot radiographs. Software reads the film afterward and cannot replace the rule.",
+  "domain": "imaging",
+  "id": 209
+ },
+ {
+  "chapter": 13,
+  "front": "Why do rib fractures matter in older patients?",
+  "back": "Three or more fractures or flail segments predict pulmonary complications and mortality. A plain film misses many.",
+  "domain": "imaging",
+  "id": 210
+ },
+ {
+  "chapter": 13,
+  "front": "List the five NEXUS criteria.",
+  "back": "No midline cervical tenderness, no focal deficit, normal alertness, no intoxication, and no painful distracting injury.",
+  "domain": "imaging",
+  "id": 211
+ },
+ {
+  "chapter": 13,
+  "front": "What are the three steps of the Canadian C-spine rule?",
+  "back": "Find high-risk factors mandating radiography, find low-risk factors allowing range-of-motion testing, then test rotation 45 degrees left and right.",
+  "domain": "imaging",
+  "id": 212
+ },
+ {
+  "chapter": 13,
+  "front": "Which findings are high risk in the Canadian C-spine rule?",
+  "back": "Age 65 or older, a dangerous mechanism, or paresthesias in the extremities.",
+  "domain": "imaging",
+  "id": 213
+ },
+ {
+  "chapter": 13,
+  "front": "Why are the neck decision rules invalid in some patients?",
+  "back": "They were derived in alert, stable patients, so intoxication, decreased alertness, or distracting injury invalidates them.",
+  "domain": "imaging",
+  "id": 214
+ },
+ {
+  "chapter": 13,
+  "front": "What does a negative FAST not exclude?",
+  "back": "Injury to the retroperitoneum, bowel, diaphragm, or solid organs with little free fluid.",
+  "domain": "imaging",
+  "id": 215
+ },
+ {
+  "chapter": 13,
+  "front": "Should unstable trauma patients go to CT because software flagged something?",
+  "back": "No. Hemodynamics, mechanism, and examination decide the destination, not software output.",
+  "domain": "imaging",
+  "id": 216
+ },
+ {
+  "chapter": 13,
+  "front": "What is the purpose of a tertiary survey?",
+  "back": "A repeat examination and image review that finds missed injuries, often within 24 hours.",
+  "domain": "imaging",
+  "id": 217
+ },
+ {
+  "chapter": 13,
+  "front": "Who benefits most in reader-assist fracture studies?",
+  "back": "Generally less experienced readers and subtle findings, though the local benefit should be measured.",
+  "domain": "imaging",
+  "id": 218
+ },
+ {
+  "chapter": 13,
+  "front": "What is anchoring in trauma imaging?",
+  "back": "Fixing on one flagged injury and missing others. The antidote is completing the primary and secondary survey.",
+  "domain": "imaging",
+  "id": 219
+ },
+ {
+  "chapter": 13,
+  "front": "What should you tell a patient with a normal film but possible fracture?",
+  "back": "Some fractures do not show on the first picture, so you treat it as a possible fracture and will recheck it.",
+  "domain": "imaging",
+  "id": 220
+ },
+ {
+  "chapter": 13,
+  "front": "What reduces harm from missed fractures regardless of AI?",
+  "back": "A reliable callback process for discrepancies between the bedside read and the final radiology report.",
+  "domain": "imaging",
+  "id": 221
+ },
+ {
+  "chapter": 14,
+  "front": "What are the three families of ultrasound AI tools?",
+  "back": "Guidance tools, measurement tools such as ejection fraction and B-line counts, and detection tools that flag findings.",
+  "domain": "imaging",
+  "id": 222
+ },
+ {
+  "chapter": 14,
+  "front": "What does guidance software do?",
+  "back": "It compares the live image to learned views and prompts probe movement, with a quality score, toward a standard view.",
+  "domain": "imaging",
+  "id": 223
+ },
+ {
+  "chapter": 14,
+  "front": "What can guidance software not verify?",
+  "back": "Patient identity, left-right orientation, or whether the clinical question was appropriate.",
+  "domain": "imaging",
+  "id": 224
+ },
+ {
+  "chapter": 14,
+  "front": "What is the main weakness of bedside ultrasound?",
+  "back": "Operator dependence. Image quality depends on window, settings, and the skill of the user.",
+  "domain": "imaging",
+  "id": 225
+ },
+ {
+  "chapter": 14,
+  "front": "When does automated ejection fraction work best?",
+  "back": "In good apical views with clear endocardial borders. It degrades with poor images, irregular rhythm, or unusual hearts.",
+  "domain": "imaging",
+  "id": 226
+ },
+ {
+  "chapter": 14,
+  "front": "Why can a high ejection fraction mislead in sepsis?",
+  "back": "A hyperdynamic collapsing ventricle reflects compensation, so the number does not mean the patient is well.",
+  "domain": "imaging",
+  "id": 227
+ },
+ {
+  "chapter": 14,
+  "front": "What B-line pattern suggests interstitial syndrome?",
+  "back": "Three or more B-lines in an intercostal space in two or more zones on each side.",
+  "domain": "imaging",
+  "id": 228
+ },
+ {
+  "chapter": 14,
+  "front": "What do A-lines with lung sliding indicate?",
+  "back": "Normal aerated lung with little lung water.",
+  "domain": "imaging",
+  "id": 229
+ },
+ {
+  "chapter": 14,
+  "front": "Are B-lines specific to cardiogenic pulmonary edema?",
+  "back": "No. They also occur in pneumonia, ARDS, and fibrosis, so context decides the cause.",
+  "domain": "imaging",
+  "id": 230
+ },
+ {
+  "chapter": 14,
+  "front": "How do you confirm nerve, artery, and vein before a block?",
+  "back": "Artery by pulsation and compressibility, vein by compressibility, nerve by honeycomb appearance and movement, with the needle tip kept in view.",
+  "domain": "imaging",
+  "id": 231
+ },
+ {
+  "chapter": 14,
+  "front": "Which FAST views are scanned?",
+  "back": "Right upper quadrant including Morison's pouch, left upper quadrant, pelvis, and the subxiphoid or parasternal pericardial window, plus lungs in extended FAST.",
+  "domain": "imaging",
+  "id": 232
+ },
+ {
+  "chapter": 14,
+  "front": "How should a negative FAST in a hypotensive patient be treated?",
+  "back": "As not excluding injury. Look for other causes of shock and repeat the examination.",
+  "domain": "imaging",
+  "id": 233
+ },
+ {
+  "chapter": 14,
+  "front": "Name three failures AI cannot fix in ultrasound.",
+  "back": "The wrong window, the wrong question, and the wrong patient identifier.",
+  "domain": "imaging",
+  "id": 234
+ },
+ {
+  "chapter": 14,
+  "front": "Why should a low quality score sometimes be overridden?",
+  "back": "A nonstandard window may still answer the clinical question, and the limitation should be documented.",
+  "domain": "imaging",
+  "id": 235
+ },
+ {
+  "chapter": 14,
+  "front": "How can programs prevent ultrasound deskilling?",
+  "back": "Require some scans without the tool and have trainees explain what they see before reading measurements.",
+  "domain": "imaging",
+  "id": 236
+ },
+ {
+  "chapter": 14,
+  "front": "Why might ultrasound AI perform worse in some patients?",
+  "back": "Training data may underrepresent obesity, severe lung disease, or other machines, so performance should be tested locally.",
+  "domain": "imaging",
+  "id": 237
+ },
+ {
+  "chapter": 14,
+  "front": "What belongs in an ultrasound note?",
+  "back": "The clinical question, views, limitations, software output, the clinician's own interpretation, and archived labeled clips.",
+  "domain": "imaging",
+  "id": 238
+ },
+ {
+  "chapter": 15,
+  "front": "When can PERC be used?",
+  "back": "Only when clinician gestalt for pulmonary embolism is low, below about 15 percent.",
+  "domain": "decision_support",
+  "id": 239
+ },
+ {
+  "chapter": 15,
+  "front": "What are two PERC criteria about age and oxygen?",
+  "back": "Age under 50 and oxygen saturation of 95 percent or higher on room air, among eight criteria that must all be met.",
+  "domain": "decision_support",
+  "id": 240
+ },
+ {
+  "chapter": 15,
+  "front": "What does a Wells score above 4 mean in the two-tier version?",
+  "back": "Pulmonary embolism is likely, so imaging proceeds without relying on D-dimer.",
+  "domain": "decision_support",
+  "id": 241
+ },
+ {
+  "chapter": 15,
+  "front": "What is the YEARS D-dimer rule?",
+  "back": "Below 1000 ng/mL excludes embolism if no YEARS items are present, and below 500 ng/mL if one or more are present.",
+  "domain": "decision_support",
+  "id": 242
+ },
+ {
+  "chapter": 15,
+  "front": "What are the three YEARS items?",
+  "back": "Clinical signs of deep vein thrombosis, hemoptysis, and pulmonary embolism as the most likely diagnosis.",
+  "domain": "decision_support",
+  "id": 243
+ },
+ {
+  "chapter": 15,
+  "front": "How is the age-adjusted D-dimer cutoff calculated?",
+  "back": "For patients over 50, age in years times 10 ng/mL, so 720 ng/mL at age 72.",
+  "domain": "decision_support",
+  "id": 244
+ },
+ {
+  "chapter": 15,
+  "front": "What can raise D-dimer without embolism?",
+  "back": "Pregnancy, cancer, recent surgery, infection, and inflammation.",
+  "domain": "decision_support",
+  "id": 245
+ },
+ {
+  "chapter": 15,
+  "front": "What is a typical CT pulmonary angiography yield in many ED series?",
+  "back": "Often under 10 percent of scans show an embolus, which reflects overuse.",
+  "domain": "decision_support",
+  "id": 246
+ },
+ {
+  "chapter": 15,
+  "front": "What is the concern with subsegmental emboli?",
+  "back": "Their clinical significance is uncertain, and anticoagulation adds bleeding risk, so selected low-risk patients may be observed.",
+  "domain": "decision_support",
+  "id": 247
+ },
+ {
+  "chapter": 15,
+  "front": "What is the best way to reduce low-yield CT pulmonary angiograms?",
+  "back": "Build Wells or YEARS prompts and D-dimer suggestions into order entry, applying rules before the scan is ordered.",
+  "domain": "decision_support",
+  "id": 248
+ },
+ {
+  "chapter": 15,
+  "front": "What PPV does the worked example give at 8 percent prevalence?",
+  "back": "About 61 percent, from 72 true positives and 46 false positives among 118 alerts, with 90 percent sensitivity and 95 percent specificity.",
+  "domain": "decision_support",
+  "id": 249
+ },
+ {
+  "chapter": 15,
+  "front": "Why did the PPV rise at 20 percent prevalence?",
+  "back": "Same tool, more true cases: 180 true and 40 false alerts give about 82 percent. Predictive value depends on prevalence.",
+  "domain": "decision_support",
+  "id": 250
+ },
+ {
+  "chapter": 15,
+  "front": "What does ADD-RS score?",
+  "back": "Three categories: high-risk conditions, high-risk pain features, and high-risk examination findings, one point each, scored 0 to 3.",
+  "domain": "decision_support",
+  "id": 251
+ },
+ {
+  "chapter": 15,
+  "front": "What ADD-RS score is high risk?",
+  "back": "2 or more, which calls for aortic imaging without relying on D-dimer.",
+  "domain": "decision_support",
+  "id": 252
+ },
+ {
+  "chapter": 15,
+  "front": "Does a normal chest radiograph exclude aortic dissection?",
+  "back": "No. A widened mediastinum may be absent in dissection.",
+  "domain": "decision_support",
+  "id": 253
+ },
+ {
+  "chapter": 15,
+  "front": "What first-line drug class lowers aortic shear stress in suspected dissection?",
+  "back": "An intravenous beta blocker to control heart rate and blood pressure, with analgesia and early surgical involvement.",
+  "domain": "decision_support",
+  "id": 254
+ },
+ {
+  "chapter": 15,
+  "front": "What is anchoring in these diagnoses?",
+  "back": "Stopping the search after an alert names one diagnosis, such as embolism, while another time-critical cause remains.",
+  "domain": "decision_support",
+  "id": 255
+ },
+ {
+  "chapter": 16,
+  "front": "What defines a clinical decision rule?",
+  "back": "A short, readable tool with clinician-chosen findings combined by simple logic, built for a defined population and outcome.",
+  "domain": "decision_support",
+  "id": 256
+ },
+ {
+  "chapter": 16,
+  "front": "Why is derivation performance optimistic?",
+  "back": "The tool was fitted to those patients, so it has absorbed their quirks; validation in separate patients is needed.",
+  "domain": "decision_support",
+  "id": 257
+ },
+ {
+  "chapter": 16,
+  "front": "What does impact analysis ask?",
+  "back": "Whether using the tool improves care, not only whether it predicts the outcome.",
+  "domain": "decision_support",
+  "id": 258
+ },
+ {
+  "chapter": 16,
+  "front": "Who is excluded from the Canadian CT Head Rule?",
+  "back": "Patients on anticoagulants or with a bleeding disorder, among other groups such as those with a post-injury seizure.",
+  "domain": "decision_support",
+  "id": 259
+ },
+ {
+  "chapter": 16,
+  "front": "Name the high-risk findings in the Canadian CT Head Rule.",
+  "back": "GCS below 15 at two hours, suspected open or depressed skull fracture, basilar fracture signs, two or more vomiting episodes, age 65 or older.",
+  "domain": "decision_support",
+  "id": 260
+ },
+ {
+  "chapter": 16,
+  "front": "At what age does PECARN split its head injury rules?",
+  "back": "At 2 years: one rule for children under 2 and another for children 2 and older.",
+  "domain": "decision_support",
+  "id": 261
+ },
+ {
+  "chapter": 16,
+  "front": "What PECARN findings recommend CT?",
+  "back": "Altered mental status or a palpable skull fracture in the under-2 group, and altered mental status or basilar skull fracture signs at 2 and older.",
+  "domain": "decision_support",
+  "id": 262
+ },
+ {
+  "chapter": 16,
+  "front": "What are the five HEART score elements?",
+  "back": "History, ECG, age, risk factors and troponin, each scored 0, 1 or 2.",
+  "domain": "decision_support",
+  "id": 263
+ },
+ {
+  "chapter": 16,
+  "front": "What HEART score range is low risk?",
+  "back": "0 to 3, with a short-term major cardiac event rate of about 2 percent or less in derivation and validation studies.",
+  "domain": "decision_support",
+  "id": 264
+ },
+ {
+  "chapter": 16,
+  "front": "When do Ottawa ankle rules call for ankle radiographs?",
+  "back": "Malleolar pain with bone tenderness at the posterior edge or tip of a malleolus, or inability to bear weight for four steps.",
+  "domain": "decision_support",
+  "id": 265
+ },
+ {
+  "chapter": 16,
+  "front": "Why are most rules designed to be highly sensitive?",
+  "back": "They exist to safely remove tests, so missing the outcome among low-risk patients is the main concern; low specificity is accepted.",
+  "domain": "decision_support",
+  "id": 266
+ },
+ {
+  "chapter": 16,
+  "front": "What is the difference between discrimination and calibration?",
+  "back": "Discrimination is how well a tool ranks patients; calibration is whether stated probabilities match real frequencies.",
+  "domain": "decision_support",
+  "id": 267
+ },
+ {
+  "chapter": 16,
+  "front": "What is the rule for comparing two risk tools?",
+  "back": "Compare them at the same operating point, such as the same sensitivity, then look at specificity.",
+  "domain": "decision_support",
+  "id": 268
+ },
+ {
+  "chapter": 16,
+  "front": "Sensitivity 98 percent, prevalence 6 percent: missed per 1,000?",
+  "back": "About 1, since 2 percent of the 60 patients with the outcome are missed.",
+  "domain": "decision_support",
+  "id": 269
+ },
+ {
+  "chapter": 16,
+  "front": "Why can a score perform worse in a new hospital?",
+  "back": "Patient mix, practice patterns, measurement and prevalence differ, and dataset shift can occur over time.",
+  "domain": "decision_support",
+  "id": 270
+ },
+ {
+  "chapter": 16,
+  "front": "What is a practical local check for a low-risk rule?",
+  "back": "Audit a sample of patients classified as low risk and compare what happened to them with the published miss rate.",
+  "domain": "decision_support",
+  "id": 271
+ },
+ {
+  "chapter": 16,
+  "front": "How should a score be shared with a patient?",
+  "back": "Give the risk in natural frequencies such as 2 in 100, state the uncertainty, and ask what matters to the patient.",
+  "domain": "decision_support",
+  "id": 272
+ },
+ {
+  "chapter": 17,
+  "front": "What does a large language model do at its core?",
+  "back": "It predicts the next token from learned patterns, repeating the step to build text.",
+  "domain": "language_models",
+  "id": 273
+ },
+ {
+  "chapter": 17,
+  "front": "Why is fluent text from a language model not proof of truth?",
+  "back": "The model is rewarded for plausible text, so a fluent sentence can be false.",
+  "domain": "language_models",
+  "id": 274
+ },
+ {
+  "chapter": 17,
+  "front": "What is a token?",
+  "back": "A small piece of text, a word or part of a word, that a language model processes.",
+  "domain": "language_models",
+  "id": 275
+ },
+ {
+  "chapter": 17,
+  "front": "What is a context window?",
+  "back": "The amount of text a model can consider at once, including the prompt and its reply.",
+  "domain": "language_models",
+  "id": 276
+ },
+ {
+  "chapter": 17,
+  "front": "Why can the same prompt give different answers?",
+  "back": "Outputs are sampled from probabilities, so wording and sometimes content vary between runs.",
+  "domain": "language_models",
+  "id": 277
+ },
+ {
+  "chapter": 17,
+  "front": "Why can a model miss recent guidelines?",
+  "back": "Its knowledge stops at the training cutoff, so recent approvals and changes may be absent or wrong.",
+  "domain": "language_models",
+  "id": 278
+ },
+ {
+  "chapter": 17,
+  "front": "Why are vignette results a limited guide to ED safety?",
+  "back": "Written cases are tidy and complete, while live ED information is piecemeal, conflicting and consequential.",
+  "domain": "language_models",
+  "id": 279
+ },
+ {
+  "chapter": 17,
+  "front": "How should a chatbot be used for a differential diagnosis?",
+  "back": "After forming your own, as a prompt to broaden it, with each new idea tested against findings and sources.",
+  "domain": "language_models",
+  "id": 280
+ },
+ {
+  "chapter": 17,
+  "front": "What is a main risk of summarizing a long record with a model?",
+  "back": "Omission or distortion of key facts such as anticoagulants or allergies, hidden by smooth writing.",
+  "domain": "language_models",
+  "id": 281
+ },
+ {
+  "chapter": 17,
+  "front": "What reading level suits most patient handouts?",
+  "back": "About a sixth to eighth grade level.",
+  "domain": "language_models",
+  "id": 282
+ },
+ {
+  "chapter": 17,
+  "front": "What must a clinician check in a model-written discharge sheet?",
+  "back": "Medication names and doses, return precautions and whether the follow-up plan is possible for this patient.",
+  "domain": "language_models",
+  "id": 283
+ },
+ {
+  "chapter": 17,
+  "front": "Why is a consumer chatbot unsuitable for identifiable patient data?",
+  "back": "It generally has no business associate agreement, and its terms may allow retention or reuse of the text.",
+  "domain": "language_models",
+  "id": 284
+ },
+ {
+  "chapter": 17,
+  "front": "What is the advantage of a local model over a cloud model?",
+  "back": "Text stays inside the hospital's systems, which can simplify privacy control; accuracy still needs testing.",
+  "domain": "language_models",
+  "id": 285
+ },
+ {
+  "chapter": 17,
+  "front": "Name a safer use of a language model in the ED.",
+  "back": "Drafting a letter to a primary care physician from a summary the clinician then reads and edits.",
+  "domain": "language_models",
+  "id": 286
+ },
+ {
+  "chapter": 17,
+  "front": "Name an unsafe use of a language model.",
+  "back": "Calculating a dose or choosing a drug from the model alone, or entering unread text in the chart.",
+  "domain": "language_models",
+  "id": 287
+ },
+ {
+  "chapter": 17,
+  "front": "Why is removing the name not enough to de-identify a narrative?",
+  "back": "Dates, places, rare diagnoses and unusual details can still identify the patient.",
+  "domain": "language_models",
+  "id": 288
+ },
+ {
+  "chapter": 17,
+  "front": "Who owns a model-drafted note once signed?",
+  "back": "The signing clinician, who owns every statement in the note.",
+  "domain": "language_models",
+  "id": 289
+ },
+ {
+  "chapter": 18,
+  "front": "How does an ambient scribe produce a note?",
+  "back": "Speech recognition makes a transcript, then a language model drafts a structured note for clinician review.",
+  "domain": "language_models",
+  "id": 290
+ },
+ {
+  "chapter": 18,
+  "front": "Why does a scribe miss silent examination findings?",
+  "back": "It writes from what is said, so findings never spoken leave no trace in the audio.",
+  "domain": "language_models",
+  "id": 291
+ },
+ {
+  "chapter": 18,
+  "front": "Name three ED conditions that challenge ambient scribes.",
+  "back": "Noise, interruptions and multiple speakers, along with interpreters and procedures.",
+  "domain": "language_models",
+  "id": 292
+ },
+ {
+  "chapter": 18,
+  "front": "What is an inserted statement in a scribe note?",
+  "back": "Content never said, such as an unelicited negative review of systems or a normal examination.",
+  "domain": "language_models",
+  "id": 293
+ },
+ {
+  "chapter": 18,
+  "front": "What is speaker misattribution?",
+  "back": "The tool assigns a statement to the wrong person, such as a relative's history recorded as the patient's.",
+  "domain": "language_models",
+  "id": 294
+ },
+ {
+  "chapter": 18,
+  "front": "Which note sections are most prone to inserted content?",
+  "back": "The review of systems, examination, medication list and plan.",
+  "domain": "language_models",
+  "id": 295
+ },
+ {
+  "chapter": 18,
+  "front": "What does a signature on a scribe-drafted note mean?",
+  "back": "The clinician attests that the content is accurate; the tool shares no such obligation.",
+  "domain": "language_models",
+  "id": 296
+ },
+ {
+  "chapter": 18,
+  "front": "How are ED visit levels chosen since 2023?",
+  "back": "By medical decision making, without the time-based option used in office visits.",
+  "domain": "language_models",
+  "id": 297
+ },
+ {
+  "chapter": 18,
+  "front": "What are the three elements of medical decision making?",
+  "back": "Problems addressed, data reviewed and analyzed, and risk of complications or morbidity of management.",
+  "domain": "language_models",
+  "id": 298
+ },
+ {
+  "chapter": 18,
+  "front": "What are the critical care time requirements?",
+  "back": "Time personally spent by the physician, at least 30 minutes, excluding separately reportable procedures.",
+  "domain": "language_models",
+  "id": 299
+ },
+ {
+  "chapter": 18,
+  "front": "Why can recording length not establish critical care time?",
+  "back": "The time must be personally spent and exclude separate procedures, which recording length cannot show.",
+  "domain": "language_models",
+  "id": 300
+ },
+ {
+  "chapter": 18,
+  "front": "What is the consent rule in an all-party consent state?",
+  "back": "Every party to the conversation must agree, so recording without the patient's permission may be unlawful.",
+  "domain": "language_models",
+  "id": 301
+ },
+ {
+  "chapter": 18,
+  "front": "What should happen if a patient declines recording?",
+  "back": "Stop the recording, write the note conventionally, document the refusal, and keep care unchanged.",
+  "domain": "language_models",
+  "id": 302
+ },
+ {
+  "chapter": 18,
+  "front": "Why measure total documentation time?",
+  "back": "Drafting time falls but review time is added, so net savings depend on both.",
+  "domain": "language_models",
+  "id": 303
+ },
+ {
+  "chapter": 18,
+  "front": "What is the best audit method for scribe accuracy?",
+  "back": "Compare a sample of signed notes with the audio and chart, tracking omission and insertion rates.",
+  "domain": "language_models",
+  "id": 304
+ },
+ {
+  "chapter": 18,
+  "front": "Why can clinic pilot results fail in the ED?",
+  "back": "Clinic visits are quiet and continuous, while the ED has noise, interruptions, procedures and many speakers.",
+  "domain": "language_models",
+  "id": 305
+ },
+ {
+  "chapter": 18,
+  "front": "What retention questions apply to scribe audio?",
+  "back": "Whether audio is kept, for how long, who can hear it, and whether it is used to train models.",
+  "domain": "language_models",
+  "id": 306
+ },
+ {
+  "chapter": 19,
+  "front": "What does a good clinical prompt include?",
+  "back": "The task, audience and format, the facts the answer depends on, and an instruction to say what is missing.",
+  "domain": "language_models",
+  "id": 307
+ },
+ {
+  "chapter": 19,
+  "front": "What is a hallucination?",
+  "back": "Output that is fluent and confident but fabricated or unsupported by facts or sources.",
+  "domain": "language_models",
+  "id": 308
+ },
+ {
+  "chapter": 19,
+  "front": "What should a clinician do with a model-supplied citation?",
+  "back": "Find and read the actual article before relying on it, since some citations are invented.",
+  "domain": "language_models",
+  "id": 309
+ },
+ {
+  "chapter": 19,
+  "front": "Why are model-supplied doses dangerous?",
+  "back": "They can be wrong by a factor of ten or for the wrong population and are formatted like correct answers.",
+  "domain": "language_models",
+  "id": 310
+ },
+ {
+  "chapter": 19,
+  "front": "What is sycophancy in a language model?",
+  "back": "A tendency to agree with the user's framing and stated opinion.",
+  "domain": "language_models",
+  "id": 311
+ },
+ {
+  "chapter": 19,
+  "front": "How can a clinician counter sycophancy?",
+  "back": "Present the case neutrally and ask for the strongest argument against the working diagnosis.",
+  "domain": "language_models",
+  "id": 312
+ },
+ {
+  "chapter": 19,
+  "front": "Does a model's stated confidence indicate accuracy?",
+  "back": "No. It is generated text and not a calibrated measure, so verification must come from outside.",
+  "domain": "language_models",
+  "id": 313
+ },
+ {
+  "chapter": 19,
+  "front": "What makes verification independent?",
+  "back": "Using a source other than the model, such as a guideline, formulary, protocol or pharmacist.",
+  "domain": "language_models",
+  "id": 314
+ },
+ {
+  "chapter": 19,
+  "front": "Why is asking the same model to confirm itself weak?",
+  "back": "It shares its own errors, so agreement adds little evidence.",
+  "domain": "language_models",
+  "id": 315
+ },
+ {
+  "chapter": 19,
+  "front": "What is a retrieval-grounded tool?",
+  "back": "A system that searches a defined document library first and answers from retrieved passages with sources.",
+  "domain": "language_models",
+  "id": 316
+ },
+ {
+  "chapter": 19,
+  "front": "Does retrieval remove the need to check?",
+  "back": "No. It can fetch the wrong or outdated passage, and the model can misread what it retrieves.",
+  "domain": "language_models",
+  "id": 317
+ },
+ {
+  "chapter": 19,
+  "front": "What is prompt injection?",
+  "back": "Hidden instructions inside material a model reads that try to change its behavior.",
+  "domain": "language_models",
+  "id": 318
+ },
+ {
+  "chapter": 19,
+  "front": "How should outside documents be treated by an AI tool?",
+  "back": "As untrusted data, with limited tool permissions and outputs compared against the source.",
+  "domain": "language_models",
+  "id": 319
+ },
+ {
+  "chapter": 19,
+  "front": "Why is it risky to paste identifiers into a prompt?",
+  "back": "Nonapproved tools may retain or expose the data, and the disclosure may be impermissible.",
+  "domain": "language_models",
+  "id": 320
+ },
+ {
+  "chapter": 19,
+  "front": "What should go into the chart from a model draft?",
+  "back": "Only content the clinician has read, corrected and can verify and stand behind.",
+  "domain": "language_models",
+  "id": 321
+ },
+ {
+  "chapter": 19,
+  "front": "How should verification effort be scaled?",
+  "back": "In proportion to the harm if a sentence were wrong and unnoticed.",
+  "domain": "language_models",
+  "id": 322
+ },
+ {
+  "chapter": 19,
+  "front": "Where are hallucinations most likely?",
+  "back": "With rare topics, specific numbers or sources, and prompts that push for details the model cannot know.",
+  "domain": "language_models",
+  "id": 323
+ },
+ {
+  "chapter": 20,
+  "front": "What is clinical decision support?",
+  "back": "Any tool that gives patient-specific information at a suitable moment to improve a decision, not only alerts.",
+  "domain": "decision_support",
+  "id": 324
+ },
+ {
+  "chapter": 20,
+  "front": "What is an interruptive alert?",
+  "back": "One that appears during a task and requires a response before work continues.",
+  "domain": "decision_support",
+  "id": 325
+ },
+ {
+  "chapter": 20,
+  "front": "Give an example of a passive alert.",
+  "back": "A chart banner, an icon on the patient list or a line in a results display.",
+  "domain": "decision_support",
+  "id": 326
+ },
+ {
+  "chapter": 20,
+  "front": "What is alert fatigue?",
+  "back": "Loss of attention to alerts after exposure to many low-value ones.",
+  "domain": "decision_support",
+  "id": 327
+ },
+ {
+  "chapter": 20,
+  "front": "Why is a very high override rate a signal?",
+  "back": "The alert probably fires where action is rarely needed, so its design and value need review.",
+  "domain": "decision_support",
+  "id": 328
+ },
+ {
+  "chapter": 20,
+  "front": "What does number needed to alert mean?",
+  "back": "Alerts fired for each useful action; 10 useful among 200 alerts gives 20.",
+  "domain": "decision_support",
+  "id": 329
+ },
+ {
+  "chapter": 20,
+  "front": "What is a soft stop versus a hard stop?",
+  "back": "A soft stop asks for a reason but allows the action; a hard stop forbids it.",
+  "domain": "decision_support",
+  "id": 330
+ },
+ {
+  "chapter": 20,
+  "front": "When is a hard stop appropriate?",
+  "back": "Only for orders that are never appropriate, since hard stops can block legitimate care.",
+  "domain": "decision_support",
+  "id": 331
+ },
+ {
+  "chapter": 20,
+  "front": "What are the five rights of decision support?",
+  "back": "Right information, right person, right format, right channel, right time in the workflow.",
+  "domain": "decision_support",
+  "id": 332
+ },
+ {
+  "chapter": 20,
+  "front": "Who formulated the five rights of decision support?",
+  "back": "Jerome Osheroff and colleagues, in a HIMSS guide in the late 2000s.",
+  "domain": "decision_support",
+  "id": 333
+ },
+ {
+  "chapter": 20,
+  "front": "How can medication alerts be improved?",
+  "back": "Tier by severity, suppress repeats, use patient context and offer a one-click alternative.",
+  "domain": "decision_support",
+  "id": 334
+ },
+ {
+  "chapter": 20,
+  "front": "Why do penicillin allergy alerts often mislead?",
+  "back": "Many labels are inaccurate, and blocking first-line antibiotics pushes clinicians toward broader agents.",
+  "domain": "decision_support",
+  "id": 335
+ },
+ {
+  "chapter": 20,
+  "front": "What outcome measures show an alert's value?",
+  "back": "Changes in actions and patient results, such as time to antibiotics or adverse drug events.",
+  "domain": "decision_support",
+  "id": 336
+ },
+ {
+  "chapter": 20,
+  "front": "What are balancing measures?",
+  "back": "Measures that look for unintended harm, such as delays, broader antibiotic use or clinician frustration.",
+  "domain": "decision_support",
+  "id": 337
+ },
+ {
+  "chapter": 20,
+  "front": "Who should decide whether to retire an alert?",
+  "back": "A governance committee of physicians, nurses, pharmacists, informatics and safety staff.",
+  "domain": "decision_support",
+  "id": 338
+ },
+ {
+  "chapter": 20,
+  "front": "What should follow retiring or redesigning an alert?",
+  "back": "Monitoring of the relevant adverse event rate to confirm no harm resulted.",
+  "domain": "decision_support",
+  "id": 339
+ },
+ {
+  "chapter": 20,
+  "front": "Why are defaults a form of decision support?",
+  "back": "A preselected safe choice in an order set changes behavior without interrupting anyone.",
+  "domain": "decision_support",
+  "id": 340
+ },
+ {
+  "chapter": 21,
+  "front": "How is the shock index calculated?",
+  "back": "Heart rate divided by systolic blood pressure. Normal is about 0.5 to 0.7, and 1.0 or higher is linked to more transfusion and death.",
+  "domain": "prediction",
+  "id": 341
+ },
+ {
+  "chapter": 21,
+  "front": "What four items make up the ABC score?",
+  "back": "Penetrating mechanism, positive ultrasound for free fluid, heart rate of 120 or more, and systolic pressure of 90 or less. One point each.",
+  "domain": "prediction",
+  "id": 342
+ },
+ {
+  "chapter": 21,
+  "front": "What ABC score predicts massive transfusion?",
+  "back": "A score of 2 or more predicts a need for massive transfusion.",
+  "domain": "prediction",
+  "id": 343
+ },
+ {
+  "chapter": 21,
+  "front": "Why can the shock index be falsely normal?",
+  "back": "Beta-blockers and pacemakers blunt heart rate, and older adults may bleed substantially before the index rises.",
+  "domain": "prediction",
+  "id": 344
+ },
+ {
+  "chapter": 21,
+  "front": "How is massive transfusion commonly defined?",
+  "back": "Ten or more units of red cells within 24 hours, though some centers use a rate-based definition.",
+  "domain": "prediction",
+  "id": 345
+ },
+ {
+  "chapter": 21,
+  "front": "What is temporal leakage in a transfusion model?",
+  "back": "Using inputs recorded after the decision point, such as units already transfused, so retrospective results look excellent and prospective ones fail.",
+  "domain": "prediction",
+  "id": 346
+ },
+ {
+  "chapter": 21,
+  "front": "PPV with 80% sensitivity, 90% specificity, 5% prevalence?",
+  "back": "About 29.6%. Of 1,000 patients, 40 true positives are among 135 flagged.",
+  "domain": "prediction",
+  "id": 347
+ },
+ {
+  "chapter": 21,
+  "front": "Why do trauma systems accept heavy overtriage?",
+  "back": "Undertriage sends a critically injured patient to a hospital without surgical capability, which is far more harmful. A common goal is undertriage under 5%.",
+  "domain": "prediction",
+  "id": 348
+ },
+ {
+  "chapter": 21,
+  "front": "Why can registry-trained triage models copy bias?",
+  "back": "The registry holds only transported patients selected by earlier triage, so the model inherits existing patterns such as undertriage of older adults.",
+  "domain": "prediction",
+  "id": 349
+ },
+ {
+  "chapter": 21,
+  "front": "What are brain injury outcome models designed for?",
+  "back": "Population comparison, research adjustment, and family counseling, not as the sole basis for limiting care for one patient.",
+  "domain": "prediction",
+  "id": 350
+ },
+ {
+  "chapter": 21,
+  "front": "Why is the early examination in severe brain injury unreliable for prognosis?",
+  "back": "Sedation, paralysis, intoxication, hypotension, hypoxia, and early swelling confound it.",
+  "domain": "prediction",
+  "id": 351
+ },
+ {
+  "chapter": 21,
+  "front": "What does an intracranial hemorrhage prioritization algorithm do?",
+  "back": "It moves scans with suspected bleeding to the front of the reading queue. A negative result is not a clearance.",
+  "domain": "prediction",
+  "id": 352
+ },
+ {
+  "chapter": 21,
+  "front": "Why does an ICU transfer model fail at a different hospital?",
+  "back": "The label reflects local admission practice, so a model learned where practice differs over- or under-predicts admissions.",
+  "domain": "prediction",
+  "id": 353
+ },
+ {
+  "chapter": 21,
+  "front": "What is the self-fulfilling prophecy in prognostic models?",
+  "back": "A prediction of death leads to withdrawal of care, the patient dies, and the model appears correct and trains later models.",
+  "domain": "prediction",
+  "id": 354
+ },
+ {
+  "chapter": 21,
+  "front": "How can clinicians break the prognostic feedback loop?",
+  "back": "Require multimodal assessment over a defined period, record the reason for limiting care, and disclose uncertainty to the family.",
+  "domain": "prediction",
+  "id": 355
+ },
+ {
+  "chapter": 21,
+  "front": "How to treat a trauma score computed before ultrasound?",
+  "back": "Treat it as out of date, and act on mechanism, serial shock index, examination, and ultrasound.",
+  "domain": "prediction",
+  "id": 356
+ },
+ {
+  "chapter": 22,
+  "front": "What are the two jobs of data tools in toxicology?",
+  "back": "Surveillance of populations, and bedside support for one patient. A tool good at one can be unsafe at the other.",
+  "domain": "specialty_applications",
+  "id": 357
+ },
+ {
+  "chapter": 22,
+  "front": "What is the national poison center phone number in the United States?",
+  "back": "1-800-222-1222, which routes callers to their regional poison center.",
+  "domain": "specialty_applications",
+  "id": 358
+ },
+ {
+  "chapter": 22,
+  "front": "Why can a syndromic dashboard show a false rise in overdoses?",
+  "back": "The case definition, reporting hospitals, or coding practice may have changed.",
+  "domain": "specialty_applications",
+  "id": 359
+ },
+ {
+  "chapter": 22,
+  "front": "Who is missing from emergency department overdose surveillance?",
+  "back": "People who die outside the hospital, decline transport after naloxone, or avoid care.",
+  "domain": "specialty_applications",
+  "id": 360
+ },
+ {
+  "chapter": 22,
+  "front": "PPV for 70% sensitivity, 90% specificity, 1% prevalence?",
+  "back": "About 6.6%. Of 10,000 patients, 70 true positives are among 1,060 flagged.",
+  "domain": "specialty_applications",
+  "id": 361
+ },
+ {
+  "chapter": 22,
+  "front": "Why are prescription monitoring scores unreliable?",
+  "back": "They use proxies such as prescriber and pharmacy counts that can reflect legitimate care, and many are proprietary.",
+  "domain": "specialty_applications",
+  "id": 362
+ },
+ {
+  "chapter": 22,
+  "front": "What harm can follow abrupt opioid tapering after a risk label?",
+  "back": "Withdrawal, uncontrolled pain, and worse mental health crises. The 2022 CDC guideline cautions against abrupt tapering.",
+  "domain": "specialty_applications",
+  "id": 363
+ },
+ {
+  "chapter": 22,
+  "front": "Why does a negative urine immunoassay not exclude an opioid overdose?",
+  "back": "Standard immunoassays detect drug classes and miss many synthetic opioids.",
+  "domain": "specialty_applications",
+  "id": 364
+ },
+ {
+  "chapter": 22,
+  "front": "What is xylazine and why does it matter in overdose?",
+  "back": "A veterinary sedative found in the drug supply. It causes deep sedation that naloxone does not reverse, and skin ulceration.",
+  "domain": "specialty_applications",
+  "id": 365
+ },
+ {
+  "chapter": 22,
+  "front": "What confirms a novel adulterant?",
+  "back": "Laboratory analysis such as mass spectrometry or drug checking, not an anomaly detector alone.",
+  "domain": "specialty_applications",
+  "id": 366
+ },
+ {
+  "chapter": 22,
+  "front": "Why is image-based pill identification limited?",
+  "back": "Counterfeit tablets are pressed to look real and may contain fentanyl, so a match shows appearance, not content.",
+  "domain": "specialty_applications",
+  "id": 367
+ },
+ {
+  "chapter": 22,
+  "front": "What QRS duration predicts seizures in tricyclic overdose?",
+  "back": "A QRS above 100 milliseconds predicts higher seizure risk.",
+  "domain": "specialty_applications",
+  "id": 368
+ },
+ {
+  "chapter": 22,
+  "front": "What QRS duration predicts ventricular arrhythmia in tricyclic overdose?",
+  "back": "A QRS above 160 milliseconds, treated with sodium bicarbonate.",
+  "domain": "specialty_applications",
+  "id": 369
+ },
+ {
+  "chapter": 22,
+  "front": "Why can automated QTc be misleading in a stimulant overdose?",
+  "back": "Standard correction formulas overcorrect at fast heart rates, so the clinician should inspect the tracing.",
+  "domain": "specialty_applications",
+  "id": 370
+ },
+ {
+  "chapter": 22,
+  "front": "What is a good test of a high-risk overdose flag design?",
+  "back": "Whether the linked action, such as offering naloxone, would still be harmless to a falsely flagged person.",
+  "domain": "specialty_applications",
+  "id": 371
+ },
+ {
+  "chapter": 22,
+  "front": "What does a drug interaction checker commonly cause?",
+  "back": "Alert fatigue. Clinicians override most alerts, sometimes including the rare one that matters.",
+  "domain": "specialty_applications",
+  "id": 372
+ },
+ {
+  "chapter": 23,
+  "front": "Why do adult-trained models fail in children?",
+  "back": "Normal vital signs shift with age, so fixed thresholds mislabel children, and a single linear age term cannot fit the curve.",
+  "domain": "specialty_applications",
+  "id": 373
+ },
+ {
+  "chapter": 23,
+  "front": "What does the Pediatric Assessment Triangle assess?",
+  "back": "Appearance, work of breathing, and circulation to the skin.",
+  "domain": "specialty_applications",
+  "id": 374
+ },
+ {
+  "chapter": 23,
+  "front": "Why use serial observations in children?",
+  "back": "A rising heart rate over an hour in a quieter child carries more information than one reading taken during crying or sleep.",
+  "domain": "specialty_applications",
+  "id": 375
+ },
+ {
+  "chapter": 23,
+  "front": "Which tests does the PECARN febrile infant rule use?",
+  "back": "Urinalysis, absolute neutrophil count, and procalcitonin.",
+  "domain": "specialty_applications",
+  "id": 376
+ },
+ {
+  "chapter": 23,
+  "front": "Infections missed: 95% sensitivity, 8% prevalence, 500 infants?",
+  "back": "Two of 40. Negative predictive value is 276 of 278, or 99.3%.",
+  "domain": "specialty_applications",
+  "id": 377
+ },
+ {
+  "chapter": 23,
+  "front": "What do the PECARN head injury rules do?",
+  "back": "They identify children at very low risk of clinically important brain injury, usually sparing computed tomography.",
+  "domain": "specialty_applications",
+  "id": 378
+ },
+ {
+  "chapter": 23,
+  "front": "What replaced older pediatric sepsis definitions in 2024?",
+  "back": "The Phoenix criteria, which score respiratory, cardiovascular, coagulation, and neurologic dysfunction.",
+  "domain": "specialty_applications",
+  "id": 379
+ },
+ {
+  "chapter": 23,
+  "front": "Why do adult fracture algorithms fail in children?",
+  "back": "Growth plates and ossification centers can look like fractures, and buckle injuries can be invisible.",
+  "domain": "specialty_applications",
+  "id": 380
+ },
+ {
+  "chapter": 23,
+  "front": "Why should a model never decide child abuse alone?",
+  "back": "Injury patterns need a skeletal survey and child protection evaluation, and reporting data can carry bias.",
+  "domain": "specialty_applications",
+  "id": 381
+ },
+ {
+  "chapter": 23,
+  "front": "Name atypical presentations in older adults.",
+  "back": "Myocardial infarction without chest pain, infection without fever, and abdominal emergencies with a soft abdomen.",
+  "domain": "specialty_applications",
+  "id": 382
+ },
+ {
+  "chapter": 23,
+  "front": "Why does a fall prediction score not replace a cause search?",
+  "back": "It estimates future risk, but the fall may be syncope, arrhythmia, anemia, infection, or medication effect.",
+  "domain": "specialty_applications",
+  "id": 383
+ },
+ {
+  "chapter": 23,
+  "front": "What are two quick delirium screening tools?",
+  "back": "The Confusion Assessment Method and the 4AT.",
+  "domain": "specialty_applications",
+  "id": 384
+ },
+ {
+  "chapter": 23,
+  "front": "What is the key information for delirium in a patient with dementia?",
+  "back": "Caregiver report of acute change from baseline, which no model contains.",
+  "domain": "specialty_applications",
+  "id": 385
+ },
+ {
+  "chapter": 23,
+  "front": "What does the Clinical Frailty Scale measure?",
+  "back": "Function and dependence, from very fit to terminally ill. Frailty predicts poor outcomes.",
+  "domain": "specialty_applications",
+  "id": 386
+ },
+ {
+  "chapter": 23,
+  "front": "What do the Beers criteria list?",
+  "back": "Medications potentially inappropriate in older adults, such as some sedatives and anticholinergics.",
+  "domain": "specialty_applications",
+  "id": 387
+ },
+ {
+  "chapter": 23,
+  "front": "Why verify the weight source in pediatric dose software?",
+  "back": "A weight entry or unit error can cause tenfold dosing errors, so the source should be checked.",
+  "domain": "specialty_applications",
+  "id": 388
+ },
+ {
+  "chapter": 24,
+  "front": "How many questions does the ASQ start with?",
+  "back": "Four yes or no questions, followed by a fifth about current thoughts if any answer is yes.",
+  "domain": "specialty_applications",
+  "id": 389
+ },
+ {
+  "chapter": 24,
+  "front": "What is the C-SSRS?",
+  "back": "The Columbia Suicide Severity Rating Scale, a brief validated screener asking about wish to be dead, thoughts, method, intent, plan, and behavior.",
+  "domain": "specialty_applications",
+  "id": 390
+ },
+ {
+  "chapter": 24,
+  "front": "Are the ASQ and C-SSRS machine learning models?",
+  "back": "No. They are validated questions asked directly of the patient.",
+  "domain": "specialty_applications",
+  "id": 391
+ },
+ {
+  "chapter": 24,
+  "front": "PPV for 50% sensitivity, 95% specificity, 0.4% prevalence?",
+  "back": "About 3.9%. Of 10,000 patients, 20 true positives are among 518 flagged.",
+  "domain": "specialty_applications",
+  "id": 392
+ },
+ {
+  "chapter": 24,
+  "front": "What should a suicide risk flag trigger?",
+  "back": "Low-cost supportive actions for all flagged patients, such as outreach calls, safety planning, and lethal means counseling.",
+  "domain": "specialty_applications",
+  "id": 393
+ },
+ {
+  "chapter": 24,
+  "front": "Why does a negative suicide score give little assurance?",
+  "back": "Many events occur in patients below any practical threshold. In the example, half of true events were not flagged.",
+  "domain": "specialty_applications",
+  "id": 394
+ },
+ {
+  "chapter": 24,
+  "front": "Why can notes-based models reproduce disparities?",
+  "back": "Notes record what clinicians chose to ask and write, which varies by who is asked.",
+  "domain": "specialty_applications",
+  "id": 395
+ },
+ {
+  "chapter": 24,
+  "front": "What hazard do language model chart summaries carry?",
+  "back": "An omission, such as a prior attempt, can lower the clinician's estimate of risk.",
+  "domain": "specialty_applications",
+  "id": 396
+ },
+ {
+  "chapter": 24,
+  "front": "What tools score agitation or violence risk?",
+  "back": "The Broset Violence Checklist and the Dynamic Appraisal of Situational Aggression.",
+  "domain": "specialty_applications",
+  "id": 397
+ },
+ {
+  "chapter": 24,
+  "front": "How should an agitation flag be used?",
+  "back": "For early de-escalation and a quieter setting, not for restraint or labeling.",
+  "domain": "specialty_applications",
+  "id": 398
+ },
+ {
+  "chapter": 24,
+  "front": "Why is medical clearance still needed in psychiatric presentations?",
+  "back": "Intoxication, hypoglycemia, infection, or delirium can cause or mimic psychiatric symptoms.",
+  "domain": "specialty_applications",
+  "id": 399
+ },
+ {
+  "chapter": 24,
+  "front": "Can a risk score authorize an involuntary hold?",
+  "back": "No. Holds follow state law criteria and a qualified clinician's assessment.",
+  "domain": "specialty_applications",
+  "id": 400
+ },
+ {
+  "chapter": 24,
+  "front": "What is the 988 lifeline?",
+  "back": "The national Suicide and Crisis Lifeline launched in July 2022, staffed by trained human counselors.",
+  "domain": "specialty_applications",
+  "id": 401
+ },
+ {
+  "chapter": 24,
+  "front": "Who developed the Safety Planning Intervention?",
+  "back": "Stanley and Brown. The patient lists warning signs, coping strategies, contacts, professionals, and steps to make the environment safe.",
+  "domain": "specialty_applications",
+  "id": 402
+ },
+ {
+  "chapter": 24,
+  "front": "What is lethal means counseling?",
+  "back": "Asking about firearms and stockpiled medications and arranging safe storage or temporary removal.",
+  "domain": "specialty_applications",
+  "id": 403
+ },
+ {
+  "chapter": 24,
+  "front": "Why is a low score meaningless in a first presentation?",
+  "back": "A model built on history sees an empty record as low risk, though the patient may be in crisis.",
+  "domain": "specialty_applications",
+  "id": 404
+ },
+ {
+  "chapter": 25,
+  "front": "What is telecommunicator CPR?",
+  "back": "Dispatcher-coached bystander chest compressions started during the emergency call, which improves survival.",
+  "domain": "prehospital",
+  "id": 405
+ },
+ {
+  "chapter": 25,
+  "front": "Why is cardiac arrest recognition on calls difficult?",
+  "back": "Callers describe it in varied ways, and agonal breathing is often mistaken for normal breathing.",
+  "domain": "prehospital",
+  "id": 406
+ },
+ {
+  "chapter": 25,
+  "front": "What did the Copenhagen randomized trial of a call-analysis model find?",
+  "back": "The alert did not improve dispatcher recognition, despite good retrospective performance.",
+  "domain": "prehospital",
+  "id": 407
+ },
+ {
+  "chapter": 25,
+  "front": "Alert silent but the story fits arrest: what now?",
+  "back": "Start compression instructions and send advanced resources regardless of the display.",
+  "domain": "prehospital",
+  "id": 408
+ },
+ {
+  "chapter": 25,
+  "front": "What is the Medical Priority Dispatch System?",
+  "back": "A widely used structured protocol that guides call-takers and assigns determinant codes that set the response.",
+  "domain": "prehospital",
+  "id": 409
+ },
+ {
+  "chapter": 25,
+  "front": "How can dispatch priority algorithms cause inequity?",
+  "back": "They may reproduce historical response patterns and lower priority for certain neighborhoods or callers.",
+  "domain": "prehospital",
+  "id": 410
+ },
+ {
+  "chapter": 25,
+  "front": "What is the first medical contact to device time goal for STEMI?",
+  "back": "90 minutes or less for patients going directly to a PCI-capable hospital.",
+  "domain": "prehospital",
+  "id": 411
+ },
+ {
+  "chapter": 25,
+  "front": "What patterns can automated ECG software misread as STEMI?",
+  "back": "Left bundle branch block, left ventricular hypertrophy, early repolarization, pericarditis, and paced rhythms.",
+  "domain": "prehospital",
+  "id": 412
+ },
+ {
+  "chapter": 25,
+  "front": "Name prehospital scales for suspected large vessel occlusion.",
+  "back": "RACE, the Los Angeles Motor Scale, and FAST-ED. The Cincinnati scale identifies stroke.",
+  "domain": "prehospital",
+  "id": 413
+ },
+ {
+  "chapter": 25,
+  "front": "PPV: 400 strokes, 20% prevalence, 75% sensitivity, 80% specificity?",
+  "back": "About 48.4%. Of 124 flagged patients, 60 have an occlusion.",
+  "domain": "prehospital",
+  "id": 414
+ },
+ {
+  "chapter": 25,
+  "front": "Why monitor patients flagged for bypass who lacked an occlusion?",
+  "back": "Bypass adds transport time and may delay thrombolysis at the nearest hospital.",
+  "domain": "prehospital",
+  "id": 415
+ },
+ {
+  "chapter": 25,
+  "front": "When should an ambulance not bypass the nearest hospital?",
+  "back": "When the patient is too unstable, as with an airway or shock problem. Stabilize at the nearest appropriate facility.",
+  "domain": "prehospital",
+  "id": 416
+ },
+ {
+  "chapter": 25,
+  "front": "Why is hospital diversion data unreliable for routing?",
+  "back": "It is poorly standardized and may not reflect a specific resource such as a catheterization team or ICU bed.",
+  "domain": "prehospital",
+  "id": 417
+ },
+ {
+  "chapter": 25,
+  "front": "What does MIST stand for in handoff?",
+  "back": "Mechanism, injuries, signs, and treatment.",
+  "domain": "prehospital",
+  "id": 418
+ },
+ {
+  "chapter": 25,
+  "front": "What is the risk of language model drafts of care reports?",
+  "back": "They may insert unstated details or drop a negation, such as a last known well time, so the paramedic must read them.",
+  "domain": "prehospital",
+  "id": 419
+ },
+ {
+  "chapter": 25,
+  "front": "What design feature do rural EMS tools need?",
+  "back": "Offline function and a fallback protocol, since connectivity may fail where the tool is needed most.",
+  "domain": "prehospital",
+  "id": 420
+ },
+ {
+  "chapter": 26,
+  "front": "What is syndromic surveillance?",
+  "back": "Grouping early data such as ED chief complaints into syndromes and comparing daily counts with expected counts to detect unusual events within hours.",
+  "domain": "prehospital",
+  "id": 421
+ },
+ {
+  "chapter": 26,
+  "front": "Is a surveillance signal a diagnosis?",
+  "back": "No. It means a count is unusual and prompts a human investigation, not that a disease is confirmed.",
+  "domain": "prehospital",
+  "id": 422
+ },
+ {
+  "chapter": 26,
+  "front": "Why do detection systems give many false alarms even with high specificity?",
+  "back": "Outbreaks are rare and many checks run each day, so low prevalence and repeated testing produce mostly false alarms.",
+  "domain": "prehospital",
+  "id": 423
+ },
+ {
+  "chapter": 26,
+  "front": "What first question should be asked when a count suddenly jumps?",
+  "back": "Whether the data pipeline changed, such as a new triage template, a changed feed or different complaint wording.",
+  "domain": "prehospital",
+  "id": 424
+ },
+ {
+  "chapter": 26,
+  "front": "Name two ways a surveillance classifier can drift.",
+  "back": "New complaint wording, new triage templates or transcription tools change its inputs, and its output shifts without any error message.",
+  "domain": "prehospital",
+  "id": 425
+ },
+ {
+  "chapter": 26,
+  "front": "Why must a surge forecaster be judged on peak days?",
+  "back": "Average accuracy hides large errors on the busiest days, so compare peak-day error with a naive baseline such as the same day last week.",
+  "domain": "prehospital",
+  "id": 426
+ },
+ {
+  "chapter": 26,
+  "front": "What was the proxy problem in the Obermeyer 2019 study?",
+  "back": "An algorithm used health care cost as a stand-in for need and under-identified Black patients who were equally sick.",
+  "domain": "prehospital",
+  "id": 427
+ },
+ {
+  "chapter": 26,
+  "front": "How does a past-utilization model disadvantage some communities?",
+  "back": "Past use reflects access, cost and trust as well as need, so low-access communities appear to need fewer resources.",
+  "domain": "prehospital",
+  "id": 428
+ },
+ {
+  "chapter": 26,
+  "front": "In START, how is a patient who breathes after airway repositioning tagged?",
+  "back": "Immediate (red). Only a patient not breathing after the airway is opened is tagged black.",
+  "domain": "prehospital",
+  "id": 429
+ },
+ {
+  "chapter": 26,
+  "front": "What does SALT stand for?",
+  "back": "Sort, Assess, Lifesaving interventions, Treatment and transport.",
+  "domain": "prehospital",
+  "id": 430
+ },
+ {
+  "chapter": 26,
+  "front": "What should an AI triage app never do in a mass casualty event?",
+  "back": "Silently overrule the protocol. Responders must override it when it contradicts START or SALT and keep a practiced paper fallback.",
+  "domain": "prehospital",
+  "id": 431
+ },
+ {
+  "chapter": 26,
+  "front": "How should drone thermal counts of survivors be treated?",
+  "back": "As unconfirmed leads, since a heat signature may be an animal, a fire or equipment, and ground teams must verify them.",
+  "domain": "prehospital",
+  "id": 432
+ },
+ {
+  "chapter": 26,
+  "front": "How can misinformation distort a syndromic signal?",
+  "back": "A viral rumor can fill the ED with worried people, so the count measures anxiety rather than disease.",
+  "domain": "prehospital",
+  "id": 433
+ },
+ {
+  "chapter": 26,
+  "front": "Does HIPAA permit ED data sharing with public health?",
+  "back": "Yes. It permits disclosure to a public health authority for public health activities without individual authorization, and states add rules.",
+  "domain": "prehospital",
+  "id": 434
+ },
+ {
+  "chapter": 26,
+  "front": "What happened to Google Flu Trends in 2012 to 2013?",
+  "back": "It substantially overestimated influenza activity, partly because search behavior and the search service had changed.",
+  "domain": "prehospital",
+  "id": 435
+ },
+ {
+  "chapter": 26,
+  "front": "What allocates scarce ventilators in a crisis?",
+  "back": "Published crisis standards of care with ethics oversight, using any model score only as an audited input.",
+  "domain": "prehospital",
+  "id": 436
+ },
+ {
+  "chapter": 27,
+  "front": "What are the four Cures Act criteria for excluded decision support?",
+  "back": "It does not analyze images or signals, it displays medical information, it supports a professional's recommendation, and the professional can review its basis.",
+  "domain": "governance",
+  "id": 437
+ },
+ {
+  "chapter": 27,
+  "front": "Which software functions stay regulated devices under the Cures Act?",
+  "back": "Those that acquire, process or analyze a medical image or a signal or pattern from a signal acquisition system, such as an ECG waveform.",
+  "domain": "governance",
+  "id": 438
+ },
+ {
+  "chapter": 27,
+  "front": "Why does the fourth Cures Act criterion matter at the bedside?",
+  "back": "The clinician must be able to see the basis of a recommendation, so a bare score with no accessible inputs is hard to defend as excluded.",
+  "domain": "governance",
+  "id": 439
+ },
+ {
+  "chapter": 27,
+  "front": "What is the 510(k) pathway?",
+  "back": "Clearance by showing substantial equivalence to a legally marketed predicate device.",
+  "domain": "governance",
+  "id": 440
+ },
+ {
+  "chapter": 27,
+  "front": "When is the De Novo pathway used?",
+  "back": "For novel low to moderate risk devices with no predicate, and a grant creates a new device type.",
+  "domain": "governance",
+  "id": 441
+ },
+ {
+  "chapter": 27,
+  "front": "What is premarket approval used for?",
+  "back": "Class III, high-risk devices that support or sustain life, usually with clinical data on safety and effectiveness.",
+  "domain": "governance",
+  "id": 442
+ },
+ {
+  "chapter": 27,
+  "front": "What is a Predetermined Change Control Plan?",
+  "back": "An authorized plan describing specific future modifications, validation and impact assessment, so those changes need no new submission each time.",
+  "domain": "governance",
+  "id": 443
+ },
+ {
+  "chapter": 27,
+  "front": "What does FDA clearance not guarantee?",
+  "back": "Performance in a particular hospital. It describes a stated intended use and population, so local testing is still needed.",
+  "domain": "governance",
+  "id": 444
+ },
+ {
+  "chapter": 27,
+  "front": "What are the EU AI Act risk tiers?",
+  "back": "Prohibited practices, high-risk systems, limited-risk systems with transparency duties, and minimal-risk systems with few obligations.",
+  "domain": "governance",
+  "id": 445
+ },
+ {
+  "chapter": 27,
+  "front": "What human oversight duty applies to high-risk systems under the EU AI Act?",
+  "back": "Systems must be designed so people can understand outputs, monitor operation and intervene or override.",
+  "domain": "governance",
+  "id": 446
+ },
+ {
+  "chapter": 27,
+  "front": "What standard does malpractice law apply?",
+  "back": "Whether the physician acted as a reasonably careful physician in the same circumstances would, and whether a deviation caused harm.",
+  "domain": "governance",
+  "id": 447
+ },
+ {
+  "chapter": 27,
+  "front": "Why does documented reasoning protect a physician who overrides an alert?",
+  "back": "It shows independent judgment based on findings the tool could not see, which supports the standard of care.",
+  "domain": "governance",
+  "id": 448
+ },
+ {
+  "chapter": 27,
+  "front": "Why is disclosure of an ambient scribe necessary?",
+  "back": "Recording laws vary, some states require all-party consent, and hospital policy typically requires telling the patient and allowing a decline.",
+  "domain": "governance",
+  "id": 449
+ },
+ {
+  "chapter": 27,
+  "front": "What should a note record when an AI output influenced care?",
+  "back": "The tool and its output, the physician's own findings, and the reasoning for accepting or overriding.",
+  "domain": "governance",
+  "id": 450
+ },
+ {
+  "chapter": 27,
+  "front": "Does an AI triage score replace the EMTALA screening examination?",
+  "back": "No. A qualified person must still perform the medical screening examination for every patient who requests care.",
+  "domain": "governance",
+  "id": 451
+ },
+ {
+  "chapter": 27,
+  "front": "Is the law on clinical AI uniform across the United States?",
+  "back": "No. State laws on recording, privacy, disclosure and AI differ, so the hospital's counsel should confirm local rules.",
+  "domain": "governance",
+  "id": 452
+ },
+ {
+  "chapter": 28,
+  "front": "Why is typing patient details into a free public chatbot a problem?",
+  "back": "It may send protected health information to a company with no agreement to protect it, which can be an impermissible disclosure.",
+  "domain": "governance",
+  "id": 453
+ },
+ {
+  "chapter": 28,
+  "front": "What should a clinician do after entering PHI into an unapproved tool?",
+  "back": "Report it promptly to the hospital privacy officer.",
+  "domain": "governance",
+  "id": 454
+ },
+ {
+  "chapter": 28,
+  "front": "What is a business associate agreement?",
+  "back": "A contract requiring a vendor that handles PHI to protect it, limit its use, report breaches and return or destroy the data.",
+  "domain": "governance",
+  "id": 455
+ },
+ {
+  "chapter": 28,
+  "front": "Does a business associate agreement allow model training on the data?",
+  "back": "Not automatically. Use of data to improve the vendor's own products must be explicitly permitted and scrutinized.",
+  "domain": "governance",
+  "id": 456
+ },
+ {
+  "chapter": 28,
+  "front": "What does HIPAA Safe Harbor de-identification require?",
+  "back": "Removal of 18 types of identifiers, with no actual knowledge that the remainder could identify a person.",
+  "domain": "governance",
+  "id": 457
+ },
+ {
+  "chapter": 28,
+  "front": "What is Expert Determination?",
+  "back": "A qualified statistician documents that the risk of identifying a person from the data is very small.",
+  "domain": "governance",
+  "id": 458
+ },
+ {
+  "chapter": 28,
+  "front": "Why are free-text notes hard to de-identify?",
+  "back": "Identifying details such as nicknames, employers and rare events appear in unexpected places and automated scrubbing misses some.",
+  "domain": "governance",
+  "id": 459
+ },
+ {
+  "chapter": 28,
+  "front": "What do departments need during ransomware downtime?",
+  "back": "Practiced paper orders and records, a clear process for results and registration, and manual medication safety checks.",
+  "domain": "governance",
+  "id": 460
+ },
+ {
+  "chapter": 28,
+  "front": "What is silent drift?",
+  "back": "Performance degrades because input data change, such as a new assay or template, without any error message.",
+  "domain": "governance",
+  "id": 461
+ },
+ {
+  "chapter": 28,
+  "front": "How can a silent outage of an alert tool be caught?",
+  "back": "A heartbeat check and review of daily alert counts, since a tool that usually fires 30 times and now fires zero needs investigation.",
+  "domain": "governance",
+  "id": 462
+ },
+ {
+  "chapter": 28,
+  "front": "Why test a vendor model update before relying on it?",
+  "back": "An update can change behavior, so the hospital may be using a model it has not validated.",
+  "domain": "governance",
+  "id": 463
+ },
+ {
+  "chapter": 28,
+  "front": "Why is a tool validated in adults unsafe in children?",
+  "back": "Performance, calibration and vital sign norms differ, so its accuracy in the pediatric population is unknown.",
+  "domain": "governance",
+  "id": 464
+ },
+ {
+  "chapter": 28,
+  "front": "What is prompt injection?",
+  "back": "Hidden instructions in text a language model reads, such as a faxed record, that the model treats as commands.",
+  "domain": "governance",
+  "id": 465
+ },
+ {
+  "chapter": 28,
+  "front": "How should a summary of an untrusted outside record be handled?",
+  "back": "As unverified, with allergies, anticoagulants and prior diagnoses checked against the source.",
+  "domain": "governance",
+  "id": 466
+ },
+ {
+  "chapter": 28,
+  "front": "What is the HIPAA breach notification deadline for individuals?",
+  "back": "Without unreasonable delay and no later than 60 days after discovery of a breach of unsecured PHI.",
+  "domain": "governance",
+  "id": 467
+ },
+ {
+  "chapter": 28,
+  "front": "Which contract terms limit vendor lock-in?",
+  "back": "Data export in usable formats, notice of model changes, the right to test updates, and a defined exit and transition process.",
+  "domain": "governance",
+  "id": 468
+ },
+ {
+  "chapter": 29,
+  "front": "What should come before choosing an AI tool?",
+  "back": "A specific, measurable problem with a baseline measure, and a decision on whether AI is the right answer.",
+  "domain": "governance",
+  "id": 469
+ },
+ {
+  "chapter": 29,
+  "front": "Why measure a baseline before go-live?",
+  "back": "Without it, a later improvement cannot be told from seasonal change, staffing or case mix shifts.",
+  "domain": "governance",
+  "id": 470
+ },
+ {
+  "chapter": 29,
+  "front": "Who sits on an AI governance committee?",
+  "back": "Frontline emergency physicians and nurses, informatics, data science, safety and quality, privacy, security, legal and an ethicist or patient voice.",
+  "domain": "governance",
+  "id": 471
+ },
+ {
+  "chapter": 29,
+  "front": "Why should every tool have a named clinical owner and technical owner?",
+  "back": "A tool owned by everyone is owned by no one, and nobody monitors it after the champion leaves.",
+  "domain": "governance",
+  "id": 472
+ },
+ {
+  "chapter": 29,
+  "front": "What is silent mode or shadow deployment?",
+  "back": "Running the tool on live patients while hiding its output, then comparing its scores with actual outcomes.",
+  "domain": "governance",
+  "id": 473
+ },
+ {
+  "chapter": 29,
+  "front": "What did external validation of the Epic Sepsis Model find?",
+  "back": "Discrimination and detection of sepsis were far worse than developers had reported.",
+  "domain": "governance",
+  "id": 474
+ },
+ {
+  "chapter": 29,
+  "front": "Why does silent mode reveal alert burden?",
+  "back": "It counts how many alerts per shift the tool would produce, which can sink a tool even if it is accurate.",
+  "domain": "governance",
+  "id": 475
+ },
+ {
+  "chapter": 29,
+  "front": "What is a balancing measure?",
+  "back": "A measure chosen to detect harm elsewhere, such as overtreatment, repeat imaging, alert burden or longer waits for a subgroup.",
+  "domain": "governance",
+  "id": 476
+ },
+ {
+  "chapter": 29,
+  "front": "What is alert fatigue?",
+  "back": "Clinicians who receive many low-value alerts learn to ignore all of them, which can cause harm.",
+  "domain": "governance",
+  "id": 477
+ },
+ {
+  "chapter": 29,
+  "front": "What does a run chart show?",
+  "back": "A measure plotted over time, helping to separate real change from ordinary variation, often with limits set in advance.",
+  "domain": "governance",
+  "id": 478
+ },
+ {
+  "chapter": 29,
+  "front": "What three kinds of data does a monitoring plan track?",
+  "back": "Inputs such as missing values, outputs such as alert counts, and outcomes such as positive predictive value and calibration.",
+  "domain": "governance",
+  "id": 479
+ },
+ {
+  "chapter": 29,
+  "front": "What does a very high override rate suggest?",
+  "back": "Poor usefulness or fit, so review override reasons and outcomes and consider retuning or retirement.",
+  "domain": "governance",
+  "id": 480
+ },
+ {
+  "chapter": 29,
+  "front": "What can a very low override rate signal?",
+  "back": "Possible automation bias, with clinicians accepting everything without independent thought.",
+  "domain": "governance",
+  "id": 481
+ },
+ {
+  "chapter": 29,
+  "front": "Why repeat subgroup checks on live data?",
+  "back": "A tool can perform worse for a group even when overall performance looks acceptable, and drift can change it over time.",
+  "domain": "governance",
+  "id": 482
+ },
+ {
+  "chapter": 29,
+  "front": "When should retirement criteria be written?",
+  "back": "At approval, before go-live, so decisions rest on evidence and not on sunk cost.",
+  "domain": "governance",
+  "id": 483
+ },
+ {
+  "chapter": 29,
+  "front": "Name three common ED AI deployment failures.",
+  "back": "No clear problem, no owner, poor workflow fit, alert overload, no local validation, or drift without monitoring.",
+  "domain": "governance",
+  "id": 484
+ },
+ {
+  "chapter": 30,
+  "front": "What is clinical gestalt?",
+  "back": "A rapid overall impression of how sick a patient is, built from many bedside cues, that carries real information alongside rules and data.",
+  "domain": "future",
+  "id": 485
+ },
+ {
+  "chapter": 30,
+  "front": "Which skills stay central to emergency medicine in an AI era?",
+  "back": "Clinical gestalt, hands-on procedures, bedside communication and integrating incomplete information.",
+  "domain": "future",
+  "id": 486
+ },
+ {
+  "chapter": 30,
+  "front": "What is deskilling?",
+  "back": "Loss of a skill because a tool performs the task, as with reliance on autopilot or computer-aided detection.",
+  "domain": "future",
+  "id": 487
+ },
+ {
+  "chapter": 30,
+  "front": "What did the 2025 colonoscopy observational study suggest?",
+  "back": "Endoscopists performed worse without computer-aided detection after a period of using it, which raises deskilling concern.",
+  "domain": "future",
+  "id": 488
+ },
+ {
+  "chapter": 30,
+  "front": "What does look first, then check mean?",
+  "back": "Form your own reading or impression before seeing the AI output, especially in training.",
+  "domain": "future",
+  "id": 489
+ },
+ {
+  "chapter": 30,
+  "front": "What is calibrated reliance?",
+  "back": "Trusting a tool where evidence shows it performs well and doubting it where evidence or circumstances suggest otherwise.",
+  "domain": "future",
+  "id": 490
+ },
+ {
+  "chapter": 30,
+  "front": "How should residents use language models in training?",
+  "back": "State a differential and plan first, then compare with the model's output and discuss the differences.",
+  "domain": "future",
+  "id": 491
+ },
+ {
+  "chapter": 30,
+  "front": "Why does assessment shift in the AI era?",
+  "back": "Take-home work is easy to complete with a model, so programs use observation, simulation and oral case discussion.",
+  "domain": "future",
+  "id": 492
+ },
+ {
+  "chapter": 30,
+  "front": "What is agentic AI?",
+  "back": "A system that plans and takes multiple steps with tools, such as searching records and drafting orders or messages.",
+  "domain": "future",
+  "id": 493
+ },
+ {
+  "chapter": 30,
+  "front": "What safeguards suit agentic AI?",
+  "back": "Limited permissions, human approval before orders or patient messages, and logs of every action.",
+  "domain": "future",
+  "id": 494
+ },
+ {
+  "chapter": 30,
+  "front": "What is a multimodal model?",
+  "back": "One that processes more than one input type, such as text, images, audio or waveforms.",
+  "domain": "future",
+  "id": 495
+ },
+ {
+  "chapter": 30,
+  "front": "How can a multimodal model mislead?",
+  "back": "It can write fluent text that fits the history but not the image, so the clinician must read the image.",
+  "domain": "future",
+  "id": 496
+ },
+ {
+  "chapter": 30,
+  "front": "How should a clinician respond to a patient's chatbot opinion?",
+  "back": "Treat it as outside information, evaluate the findings, ask what the patient was told and avoid anchoring on it.",
+  "domain": "future",
+  "id": 497
+ },
+ {
+  "chapter": 30,
+  "front": "What study design best shows an AI tool improves outcomes?",
+  "back": "A prospective, ideally randomized or stepped comparison of patient outcomes with and without the tool.",
+  "domain": "future",
+  "id": 498
+ },
+ {
+  "chapter": 30,
+  "front": "Who is accountable for a discharge decision made with AI?",
+  "back": "The physician. Delegating a task to software does not delegate responsibility.",
+  "domain": "future",
+  "id": 499
+ },
+ {
+  "chapter": 30,
+  "front": "How should a five-year AI forecast be treated?",
+  "back": "As informed opinion that may be wrong, with decisions grounded in current evidence.",
+  "domain": "future",
+  "id": 500
+ }
+]
